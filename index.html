@@ -202,7 +202,12 @@ td.w{color:var(--lime);font-weight:700}
 .ft b{color:var(--ink)}
 .ft a{color:var(--lime);font-weight:600}
 @media(max-width:600px){.tr div{flex-wrap:wrap}.tr div>span:nth-child(2){flex:1 1 55%}.tr .btn{flex:1 0 100%}.sb li{flex-wrap:wrap}.sb li span{white-space:normal;flex-basis:100%;margin-left:18px}}
-@media(prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
+.buddy{position:fixed;right:max(2vw,14px);bottom:calc(var(--pbh,0px) + 14px);z-index:6;color:var(--lime);pointer-events:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.7));transition:bottom .25s ease}
+.buddy svg{display:block;width:44px;height:64px}
+.buddy .fa{transform-box:view-box;transform-origin:26.5px 29px;animation:curl 1.8s ease-in-out infinite}
+@keyframes curl{0%,12%{transform:rotate(0)}48%,58%{transform:rotate(-145deg)}100%{transform:rotate(0)}}
+@media(max-width:600px){.buddy svg{width:36px;height:52px}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}.buddy .fa{animation:none;transform:rotate(-90deg)}}
 </style>
 </head>
 <body>
@@ -248,6 +253,8 @@ td.w{color:var(--lime);font-weight:700}
     <div class="gl" id="gl"></div>
   </div>
 </div>
+
+<div class="buddy" aria-hidden="true"><svg viewBox="0 0 44 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="9" r="5.5"/><path d="M20 15v20M20 35l-5 23M20 35l5 23M20 18l6.5 11"/><g class="fa"><path d="M26.5 29v11"/><path d="M23 41h7" stroke-width="2.2"/><path d="M23 37.5v7M30 37.5v7" stroke-width="3.2"/></g></g></svg></div>
 
 <div class="dlg" id="dScore" hidden role="dialog" aria-modal="true" aria-labelledby="tScore"><div class="box">
   <h2 id="tScore">How complete is this meal?</h2>
@@ -741,6 +748,7 @@ window.addEventListener("hashchange",route);
 route();
 if(P().fresh)proDlg();
 }
+{const pl=document.getElementById("plate"),r=document.documentElement;const f=()=>r.style.setProperty("--pbh",pl.hidden?"0px":pl.offsetHeight+"px");new ResizeObserver(f).observe(pl);new MutationObserver(f).observe(pl,{attributes:true,attributeFilter:["hidden"]});f();}
 </script>
 <script defer src="https://nikita-rugved.vercel.app/t.js" data-site="healtheasi"></script>
 </body>
