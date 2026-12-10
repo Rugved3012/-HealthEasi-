@@ -2,6 +2,8 @@
 
 **Eat healthy, stay healthy.** HealthEasi shows the healthier dishes and zero-sugar drinks at India's fast food chains, with the full nutrition for each one, a meal score, and a food log.
 
+**Try it live: [healtheasi.vercel.app](https://healtheasi.vercel.app)**
+
 Project **06/60** in the Nikita & Rugved series · [All our projects](https://nikita-rugved.vercel.app)
 
 ## Features
@@ -20,7 +22,7 @@ Project **06/60** in the Nikita & Rugved series · [All our projects](https://ni
 
 ## Run it
 
-It's one HTML file with no build step. Open `index.html` in a browser, or host the folder on GitHub Pages or Vercel.
+It's one HTML file with no build step. Open `index.html` in a browser, or use the live version at https://healtheasi.vercel.app (deployed on Vercel from `main`).
 
 ## Notes
 
