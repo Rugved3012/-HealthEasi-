@@ -203,6 +203,7 @@ td.w{color:var(--lime);font-weight:700}
 .ft a{color:var(--lime);font-weight:600}
 @media(max-width:600px){.tr div{flex-wrap:wrap}.tr div>span:nth-child(2){flex:1 1 55%}.tr .btn{flex:1 0 100%}.sb li{flex-wrap:wrap}.sb li span{white-space:normal;flex-basis:100%;margin-left:18px}}
 .dt{display:none}
+.av.lgo{background:#fff;overflow:hidden}.av.lgo img{width:100%;height:100%;object-fit:contain;display:block}
 @media(max-width:600px){.seg{flex-wrap:nowrap;width:100%;box-sizing:border-box}.tile .r{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center}.tile .r>span:nth-child(2){grid-column:1/-1;grid-row:2;min-width:0}.tile .n{justify-self:end;font-size:20px}.tile .n span{display:inline;margin-left:4px}.tile b{font-size:15px}.pl1 .bt .btn{display:flex;align-items:center;justify-content:center}.seg button{flex:1;justify-content:center;padding:0 6px;gap:5px;font-size:14px;white-space:nowrap}.nav{gap:6px}.nav button{padding:0 10px;font-size:14px;min-height:40px}.plate{padding:8px 14px;gap:10px;align-items:center}.plate .ring{width:48px;height:48px}.pl1{gap:6px 10px}.pl1 strong{font-size:18px}.pl1 .t{gap:4px 10px;font-size:12.5px}.pl1 .t b{font-size:14px}.pl1 .bt{margin-left:0;width:100%}.pl1 .bt .btn{flex:1;min-height:38px}.dt{display:flex}.plate:not(.open) .miss,.plate:not(.open) .gl{display:none}}
 .buddy{position:fixed;right:max(2vw,14px);bottom:calc(var(--pbh,0px) + 14px);z-index:6;color:var(--lime);pointer-events:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.7));transition:bottom .25s ease}
 .buddy svg{display:block;width:44px;height:64px}
@@ -244,7 +245,7 @@ td.w{color:var(--lime);font-weight:700}
 </header>
 
 <main id="view"></main>
-<footer class="ft"><b>HealthEasi</b> · Project 06/60 in the Nikita &amp; Rugved series · <a href="https://nikita-rugved.vercel.app">All our projects</a></footer>
+<footer class="ft"><b>HealthEasi</b> · Project 06/60 in the Nikita &amp; Rugved series · <a href="https://nikita-rugved.vercel.app">All our projects</a><br><small>Not affiliated with any brand shown. Logos and names belong to their owners.</small></footer>
 
 <div class="plate" id="plate" hidden>
   <button class="rb" id="ringB" aria-label="See meal score details"></button>
@@ -449,6 +450,7 @@ const I=[
 ].map((a,i)=>({id:"i"+i,o:a[0],n:a[1],d:a[2],c:a[3],k:a[4],P:a[5],C:a[6],F:a[7],fb:a[8],su:a[9],na:a[10],ca:a[11],fe:a[12],tip:a[13]}));
 
 
+const LOGO=new Set(["bbk","beh","bk","box","cab","ccd","cp","dnk","dom","eat","es","fas","gfb","gvp","hal","jk","kev","kfc","lap","mcd","ph","pop","sag","sbx","sub","tb","twc","wen","wow"]);
 const OM=Object.fromEntries(O.map(o=>[o[0],o]));
 const cl=x=>Math.max(0,Math.min(100,Math.round(x)));
 const isDrink=it=>it.c==="z"||it.c==="c";
@@ -541,7 +543,7 @@ function home(){
   const base=I.filter(dietOk);
   const tile=(id,name,sub,col,L,cls="")=>{
     const best=[...L].filter(x=>!isDrink(x)).sort(SV.score)[0]||[...L].sort(SV.score)[0];
-    return `<button class="tile ${cls}" data-o="${id}"${L.length?"":" disabled"}><span class="r"><span class="av" style="background:${col}">${esc(id==="all"?"ALL":ini(name))}</span><span><b>${esc(name)}</b><small>${esc(sub)}</small></span><span class="n">${L.length}<span>picks</span></span></span><span class="best">${best?`Top pick: <strong>${esc(best.n)}</strong> · ${best.k} kcal`:"No picks for this food type"}</span></button>`;
+    return `<button class="tile ${cls}" data-o="${id}"${L.length?"":" disabled"}><span class="r">${LOGO.has(id)?`<span class="av lgo"><img src="logos/${id}.png" alt="" width="96" height="96" loading="lazy"></span>`:`<span class="av" style="background:${col}">${esc(id==="all"?"ALL":ini(name))}</span>`}<span><b>${esc(name)}</b><small>${esc(sub)}</small></span><span class="n">${L.length}<span>picks</span></span></span><span class="best">${best?`Top pick: <strong>${esc(best.n)}</strong> · ${best.k} kcal`:"No picks for this food type"}</span></button>`;
   };
   return `<h2>Choose an outlet</h2><p class="sub">${O.length} chains across India. Pick one to see its healthier dishes and zero-sugar drinks, then build your plate.</p>
   <div class="tiles">${tile("all","All outlets","Every healthy pick","#3b4a1a",base,"allt")}${O.map(o=>tile(o[0],o[1],o[2],o[3],base.filter(x=>x.o===o[0]))).join("")}</div>`;
