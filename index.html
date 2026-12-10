@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HealthEasi</title>
+<meta name="description" content="HealthEasi is a healthy-ordering app and food tracker for fast food chains in India. Choose an outlet, filter veg, vegan or non-veg, build a plate scored by a five-part ring with an A to E grade, log meals or manual entries, and follow a calendar with healthy-day streaks and a weekly cheat meal allowance. Profiles are saved on the device. Dark sporty look like a fitness tracker with lime accents. Project 06 of a 60-project series.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday app with a training-log energy: quick, confident, readable
+   IDEA a fitness tracker that reads fast-food menus: outlet tiles like workout cards, meals scored like activity rings
+   PICTURE the outlet grid on home; the five-part plate ring with its grade; the month calendar coloured by grade
+   COLOUR fixed dark: carbon ground, lime for protein and actions, amber fibre, green veggies, sky carbs, coral sugar/salt; violet for cheat days
+   TYPE Barlow Condensed display + Inter text
+   LAYOUT header with name, nav and filters; home tiles; outlet cards; log = calendar left, day panel right (stacked on phone); plate bar fixed at bottom */
+:root{color-scheme:dark;--bg:#0c0e0f;--sf:#15191b;--sf2:#1c2124;--line:#2a3034;--ink:#f1f4f2;--mut:#9aa5a0;--lime:#c8ff3c;--sky:#4cc3ff;--cor:#ff6b4a;--amb:#ffc53d;--grn:#3ddc84;--vio:#b18cff;--veg:#22c55e;--nv:#e5484d}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:150px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.5}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.top{padding:16px max(4vw,16px) 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141a12,var(--bg))}
+.r1{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-right:auto}
+.brand h1{font:800 clamp(36px,6vw,50px)/1 "Barlow Condensed",sans-serif;margin:0}
+.brand h1 span{color:var(--lime)}
+.brand p{margin:0;color:var(--mut);font-weight:600}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--sf);padding:0 14px;font-weight:600;display:flex;align-items:center;gap:8px}
+.nav button[aria-current=page]{border-color:var(--lime);color:var(--lime)}
+.nav .ch{border-color:rgba(177,140,255,.5);color:var(--vio)}
+.pf .av{width:28px;height:28px;font-size:14px;border-radius:8px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+.seg{display:flex;background:var(--sf);border:1px solid var(--line);border-radius:999px;padding:4px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:0 14px;min-height:40px;border-radius:999px;font-weight:600;display:flex;align-items:center;gap:7px}
+.seg button[aria-pressed=true]{background:var(--lime);color:#0c0e0f}
+.mk{width:14px;height:14px;border:2px solid var(--veg);display:inline-grid;place-items:center;border-radius:2px;background:#fff;flex:none}
+.mk::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--veg)}
+.mk.n{border-color:var(--nv)}.mk.n::after{border-radius:0;width:0;height:0;background:none;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:7px solid var(--nv)}
+.mk.vg::after{border-radius:0 6px}
+.mk.all{border-color:#888}.mk.all::after{background:linear-gradient(90deg,var(--veg) 50%,var(--nv) 50%)}
+.sr{flex:1 1 240px;display:flex;gap:8px;flex-wrap:wrap}
+.sr input,.sr select{min-height:44px;border-radius:12px;border:1px solid var(--line);padding:0 14px;background:var(--sf);font-size:16px}
+.sr input{flex:1 1 180px}
+main{padding:20px max(4vw,16px);max-width:1320px;margin:0 auto}
+h2{font:700 28px/1.1 "Barlow Condensed",sans-serif;margin:0}
+h3{margin:0}
+.sub{color:var(--mut);margin:4px 0 16px;font-size:15px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;gap:10px;text-align:left;background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:14px;transition:border-color .15s,transform .15s}
+.tile:hover{border-color:var(--lime);transform:translateY(-2px)}
+.tile .r{display:flex;gap:10px;align-items:center}
+.av{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:800 18px "Barlow Condensed",sans-serif;color:#fff;flex:none}
+.tile b{font-size:16px;display:block;line-height:1.2}
+.tile small{color:var(--mut);font-size:13px}
+.tile .best{font-size:13.5px;color:var(--mut);border-top:1px solid var(--line);padding-top:8px}
+.tile .best strong{color:var(--ink);font-weight:600}
+.tile .n{margin-left:auto;font:700 22px "Barlow Condensed",sans-serif;color:var(--lime);text-align:right;line-height:1}
+.tile .n span{display:block;font:500 12px Inter,sans-serif;color:var(--mut)}
+.tile.allt{background:linear-gradient(135deg,#1d2a10,var(--sf))}
+.tile[disabled]{opacity:.45;transform:none}
+.bk{border:0;background:none;color:var(--lime);font-weight:600;padding:0;min-height:40px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.tab{border:1px solid var(--line);background:var(--sf);border-radius:999px;padding:0 14px;min-height:40px;font-weight:600;font-size:14.5px}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.leg{display:flex;gap:14px;font-size:13px;color:var(--mut);flex-wrap:wrap;margin-bottom:12px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:14px}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:9px}
+.ct1{display:flex;gap:8px;align-items:flex-start}
+.ct1 h3{font-size:16px;line-height:1.3;font-weight:700}
+.ct1 .mk{margin-top:3px}
+.on{font-size:13px;color:var(--mut)}
+.sc{margin-left:auto;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap;flex:none}
+.s1{background:rgba(200,255,60,.15);color:var(--lime)}.s2{background:rgba(255,197,61,.15);color:var(--amb)}.s3{background:rgba(255,107,74,.15);color:var(--cor)}
+.kc{display:flex;align-items:baseline;gap:6px}
+.kc b{font:800 36px/1 "Barlow Condensed",sans-serif}
+.kc span{color:var(--mut);font-size:13px}
+.bar{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--line)}
+.bar i{display:block;height:100%}
+.pP{background:var(--lime)}.pC{background:var(--sky)}.pF{background:var(--cor)}
+.mac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:13px;color:var(--mut)}
+.mac div{background:var(--sf2);border-radius:10px;padding:5px 8px}
+.mac b{display:block;font-size:15px;color:var(--ink);white-space:nowrap}
+.mic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;font-size:12.5px;color:var(--mut);text-align:center;border-top:1px dashed var(--line);padding-top:8px}
+.mic b{display:block;color:var(--ink);font-size:13.5px;white-space:nowrap}
+.mic .lo b{color:var(--amb)}.mic .hi b{color:var(--cor)}
+.tip{font-size:13.5px;margin:0}
+.tip em{font-style:normal;font-weight:700;color:var(--lime)}
+.boost{margin:0;padding:8px 10px;list-style:none;background:rgba(200,255,60,.07);border:1px solid rgba(200,255,60,.25);border-radius:10px;font-size:13.5px;display:grid;gap:4px}
+.boost li::before{content:"+ ";color:var(--lime);font-weight:800}
+.acts{display:flex;gap:8px;margin-top:auto}
+.add,.cmp{flex:1;border:1.5px solid var(--lime);color:var(--lime);background:none;border-radius:10px;min-height:42px;font-weight:700}
+.cmp{flex:0 0 auto;padding:0 12px;border-color:var(--line);color:var(--ink)}
+.add.in{background:var(--lime);color:#0c0e0f}
+.cmp.in{background:var(--sky);border-color:var(--sky);color:#0c0e0f}
+.empty{padding:32px 16px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:16px}
+.note{font-size:13px;color:var(--mut);margin:20px 0 0;max-width:80ch}
+.ring{display:block;flex:none}
+.ring text{font-family:"Barlow Condensed",sans-serif}
+.plate{position:fixed;left:0;right:0;bottom:0;background:#11150f;border-top:2px solid var(--lime);padding:10px max(4vw,16px);z-index:5;display:flex;gap:14px;align-items:center}
+.plate .rb{border:0;background:none;padding:0}
+.pm{flex:1;display:grid;gap:6px}
+.pl1{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.pl1 strong{font:700 20px "Barlow Condensed",sans-serif}
+.pl1 .t{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.pl1 .t b{font-size:16px;color:var(--ink);white-space:nowrap}
+.pl1 .bt{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:none;border:1.5px solid var(--line);border-radius:10px;min-height:40px;padding:0 14px;font-weight:600}
+.btn.pr{background:var(--lime);color:#0c0e0f;border-color:var(--lime);font-weight:700}
+.btn.sky{border-color:var(--sky);color:var(--sky)}
+.btn.vio{border-color:var(--vio);color:var(--vio)}
+.miss{font-size:13.5px;color:var(--mut);display:flex;gap:6px 14px;flex-wrap:wrap}
+.miss b{color:var(--amb);font-weight:600}
+.miss .ok{color:var(--lime)}
+.gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;font-size:13px;color:var(--mut)}
+.m{height:6px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:3px}
+.m i{display:block;height:100%;background:var(--lime)}
+.m i.ov{background:var(--cor)}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.65);display:grid;place-items:center;z-index:9;padding:16px}
+.dlg[hidden]{display:none}
+.box{background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:18px;width:min(640px,100%);max-height:calc(100% - 32px);overflow:auto}
+.box h2{margin-bottom:6px}
+.fl{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fl.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fl label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.fl .wide{grid-column:1/-1}
+.fl input,.fl select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px;width:100%}
+.chk{display:flex!important;align-items:center;gap:10px;grid-template-columns:none!important;color:var(--ink)!important}
+.chk input{width:22px;height:22px;min-height:0;accent-color:var(--lime)}
+.pre{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.pre button{border:1px solid var(--line);background:var(--sf2);border-radius:999px;min-height:40px;padding:0 12px;font-size:14px}
+.row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.row .btn{min-height:44px}
+.row .l{margin-right:auto}
+.err{color:var(--cor);font-size:14px;margin:8px 0 0;min-height:1em}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;color:var(--mut)}
+thead th{font-size:14px;white-space:normal;vertical-align:bottom}
+td.w{color:var(--lime);font-weight:700}
+.sb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:var(--sf2);border-radius:14px;padding:14px;margin:10px 0}
+.sb ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+.sb li{display:flex;gap:8px;align-items:center}
+.sb li i{width:10px;height:10px;border-radius:3px;flex:none}
+.sb li span{margin-left:auto;color:var(--mut);white-space:nowrap}
+.plist{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}
+.plist li{display:flex;align-items:center;gap:10px;background:var(--sf2);border-radius:12px;padding:8px 10px}
+.plist li.cur{outline:1.5px solid var(--lime)}
+.plist li b{flex:1}
+.tr{display:grid;gap:8px;margin:12px 0}
+.tr div{display:flex;gap:10px;align-items:center;background:var(--sf2);border-radius:12px;padding:8px 10px}
+.tr b{display:block;font-size:15px}
+.tr small{color:var(--mut)}
+.tr .k{margin-left:auto;font:700 20px "Barlow Condensed",sans-serif;white-space:nowrap}
+.tk{display:flex;gap:6px;margin:10px 0}
+.tk i{width:34px;height:34px;border-radius:10px;border:2px solid var(--vio);display:grid;place-items:center;font-style:normal;font-weight:800;color:var(--vio)}
+.tk i.used{background:var(--vio);color:#0c0e0f}
+.nice{background:rgba(177,140,255,.1);border:1px solid rgba(177,140,255,.35);border-radius:12px;padding:10px 12px;font-size:14.5px;margin:0}
+.lg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 16px}
+.stat{background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat b{display:block;font:800 clamp(30px,4vw,42px)/1 "Barlow Condensed",sans-serif;color:var(--lime)}
+.stat.v b{color:var(--vio)}
+.stat span{font-size:13px;color:var(--mut)}
+.cal{background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:14px}
+.ch1{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.ch1 h3{font:700 22px "Barlow Condensed",sans-serif;margin-right:auto}
+.ch1 button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--sf2);font-size:18px}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cg .h{font-size:12.5px;color:var(--mut);text-align:center;padding-bottom:2px}
+.dy{aspect-ratio:1;border-radius:10px;border:1px solid transparent;background:var(--sf2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;position:relative;padding:0;font-size:14px}
+.dy .g{font:800 15px/1 "Barlow Condensed",sans-serif}
+.dy.out{visibility:hidden}
+.dy.today{border-color:var(--ink)}
+.dy.sel{outline:2px solid var(--lime);outline-offset:1px}
+.dy.fut{opacity:.4}
+.dy .cm{position:absolute;top:3px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--vio)}
+.gA{background:rgba(200,255,60,.85);color:#0c0e0f}.gB{background:rgba(61,220,132,.7);color:#0c0e0f}.gC{background:rgba(255,197,61,.7);color:#0c0e0f}.gD{background:rgba(255,140,74,.7);color:#0c0e0f}.gE{background:rgba(255,80,74,.7);color:#0c0e0f}.gX{background:rgba(177,140,255,.6);color:#0c0e0f}
+.clg{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-top:10px}
+.clg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:4px;vertical-align:-2px}
+.day{background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:14px}
+.day .dh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.day .dh h3{font:700 22px "Barlow Condensed",sans-serif;margin-right:auto}
+.ent{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.ent li{display:flex;gap:10px;align-items:center;background:var(--sf2);border-radius:12px;padding:8px 10px}
+.ent .x{flex:1}
+.ent .x b{display:block;font-size:14.5px}
+.ent .x small{color:var(--mut);font-size:13px;display:block}
+.ent .k{font:700 18px "Barlow Condensed",sans-serif;white-space:nowrap}
+.ent .del{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--mut);flex:none}
+.tag{font-size:12px;font-weight:700;border-radius:6px;padding:1px 6px;background:rgba(177,140,255,.2);color:var(--vio);margin-left:6px}
+@media(max-width:860px){.lg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{padding:11px}.tile .best{display:none}.av{width:38px;height:38px}.mic{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:8px}.gl,.fl,.fl.three{grid-template-columns:minmax(0,1fr)}.pl1 .t{gap:8px;font-size:13px}.plate{align-items:flex-start;gap:10px}.stats{gap:6px}.stat{padding:10px}.dy{font-size:12.5px}.dy .g{font-size:13px}.nav button{padding:0 10px}.sb{grid-template-columns:minmax(0,1fr);justify-items:center}.sb ul{width:100%}}
+.btn{white-space:nowrap}
+.ft{max-width:1320px;margin:0 auto;padding:8px max(4vw,16px) 24px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+.ft b{color:var(--ink)}
+.ft a{color:var(--lime);font-weight:600}
+@media(max-width:600px){.tr div{flex-wrap:wrap}.tr div>span:nth-child(2){flex:1 1 55%}.tr .btn{flex:1 0 100%}.sb li{flex-wrap:wrap}.sb li span{white-space:normal;flex-basis:100%;margin-left:18px}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="r1">
+    <div class="brand"><h1>Health<span>Easi</span></h1><p>Eat healthy, stay healthy</p></div>
+    <nav class="nav" aria-label="Main">
+      <button id="nOut">Outlets</button>
+      <button id="nLog">My log</button>
+      <button class="ch" id="nCheat">Cheat meal</button>
+      <button class="pf" id="nPro"><span class="av" id="pAv" style="background:#3b4a1a">?</span><span id="pNm">Profile</span></button>
+    </nav>
+  </div>
+  <div class="ctrl" id="filters">
+    <div class="seg" id="diet" role="group" aria-label="Food type">
+      <button data-d="all" aria-pressed="true"><span class="mk all"></span>All</button>
+      <button data-d="veg" aria-pressed="false"><span class="mk"></span>Veg</button>
+      <button data-d="vegan" aria-pressed="false"><span class="mk vg"></span>Vegan</button>
+      <button data-d="nonveg" aria-pressed="false"><span class="mk n"></span>Non-veg</button>
+    </div>
+    <div class="sr">
+      <input id="q" type="search" placeholder="Search any dish or outlet" aria-label="Search">
+      <select id="sort" aria-label="Sort by">
+        <option value="score">Healthiest first</option>
+        <option value="protein">Most protein</option>
+        <option value="kcal">Fewest calories</option>
+        <option value="sugar">Least sugar</option>
+        <option value="fibre">Most fibre</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<main id="view"></main>
+<footer class="ft"><b>HealthEasi</b> · Project 06/60 in the Nikita &amp; Rugved series · <a href="https://nikita-rugved.vercel.app">All our projects</a></footer>
+
+<div class="plate" id="plate" hidden>
+  <button class="rb" id="ringB" aria-label="See meal score details"></button>
+  <div class="pm">
+    <div class="pl1"><strong>My plate</strong><div class="t" id="tot"></div>
+      <div class="bt"><button class="btn pr" id="logM">Log meal</button><button class="btn sky" id="cmpb" hidden>Compare</button><button class="btn" id="clr">Clear</button></div></div>
+    <div class="miss" id="miss"></div>
+    <div class="gl" id="gl"></div>
+  </div>
+</div>
+
+<div class="dlg" id="dScore" hidden role="dialog" aria-modal="true" aria-labelledby="tScore"><div class="box">
+  <h2 id="tScore">How complete is this meal?</h2>
+  <p class="sub">Each part of the ring is worth 20 points. Fill all five for an A.</p>
+  <div class="sb" id="sbody"></div>
+  <div class="row"><button class="btn pr" data-close>Done</button></div>
+</div></div>
+
+<div class="dlg" id="dLog" hidden role="dialog" aria-modal="true" aria-labelledby="tLog"><div class="box">
+  <h2 id="tLog">Log this meal</h2>
+  <p class="sub" id="logSum"></p>
+  <div class="fl">
+    <label for="lSlot">Meal<select id="lSlot"><option>Breakfast</option><option>Lunch</option><option>Snack</option><option>Dinner</option></select></label>
+    <label for="lDate">Date<input id="lDate" type="date"></label>
+    <label class="chk wide" for="lCheat"><input id="lCheat" type="checkbox"><span id="lCheatT">This is my cheat meal</span></label>
+  </div>
+  <p class="err" id="lErr"></p>
+  <div class="row"><button class="btn" data-close>Cancel</button><button class="btn pr" id="lSave">Save to my log</button></div>
+</div></div>
+
+<div class="dlg" id="dEnt" hidden role="dialog" aria-modal="true" aria-labelledby="tEnt"><div class="box">
+  <h2 id="tEnt">Add an entry</h2>
+  <p class="sub">For food not in the app, like home food. Calories are required; the rest helps the score.</p>
+  <div class="fl three">
+    <label class="wide" for="eName">What did you eat?<input id="eName" type="text" maxlength="80" placeholder="Dal, 2 rotis and salad"></label>
+    <label for="eK">Calories (kcal)<input id="eK" type="number" min="0" max="5000" inputmode="numeric"></label>
+    <label for="eP">Protein (g)<input id="eP" type="number" min="0" max="300" inputmode="decimal"></label>
+    <label for="eC">Carbs (g)<input id="eC" type="number" min="0" max="600" inputmode="decimal"></label>
+    <label for="eF">Fat (g)<input id="eF" type="number" min="0" max="300" inputmode="decimal"></label>
+    <label for="eFb">Fibre (g)<input id="eFb" type="number" min="0" max="100" inputmode="decimal"></label>
+    <label for="eSu">Sugar (g)<input id="eSu" type="number" min="0" max="300" inputmode="decimal"></label>
+    <label for="eSlot">Meal<select id="eSlot"><option>Breakfast</option><option>Lunch</option><option>Snack</option><option>Dinner</option></select></label>
+    <label for="eDate">Date<input id="eDate" type="date"></label>
+    <label class="chk" for="eVeg"><input id="eVeg" type="checkbox">Had veggies or salad</label>
+    <label class="chk wide" for="eCheat"><input id="eCheat" type="checkbox"><span id="eCheatT">This is my cheat meal</span></label>
+  </div>
+  <p class="err" id="eErr"></p>
+  <div class="row"><button class="btn" data-close>Cancel</button><button class="btn pr" id="eSave">Add entry</button></div>
+</div></div>
+
+<div class="dlg" id="dCheat" hidden role="dialog" aria-modal="true" aria-labelledby="tCheat"><div class="box">
+  <h2 id="tCheat">Cheat meal</h2>
+  <p class="sub" id="chSub"></p>
+  <div class="tk" id="chTk"></div>
+  <p class="nice" id="chMsg"></p>
+  <div class="tr" id="chList"></div>
+  <p class="err" id="chErr"></p>
+  <div class="row"><button class="btn" data-close>Close</button></div>
+</div></div>
+
+<div class="dlg" id="dPro" hidden role="dialog" aria-modal="true" aria-labelledby="tPro"><div class="box">
+  <h2 id="tPro">Profile</h2>
+  <p class="sub">Profiles and logs are saved in this browser only. Clearing browser data removes them.</p>
+  <ul class="plist" id="pList"></ul>
+  <h3 id="pfT" style="font:700 20px 'Barlow Condensed',sans-serif;margin:14px 0 6px">Edit profile</h3>
+  <div class="pre">
+    <button data-g="1600,90">Lose weight · 1600 kcal</button>
+    <button data-g="2000,70">Maintain · 2000 kcal</button>
+    <button data-g="2500,120">Build muscle · 2500 kcal</button>
+  </div>
+  <div class="fl">
+    <label class="wide" for="fName">Name<input id="fName" type="text" maxlength="30" autocomplete="nickname"></label>
+    <label for="fK">Calories per day (kcal)<input id="fK" type="number" min="800" max="5000" step="50" inputmode="numeric"></label>
+    <label for="fP">Protein per day (g)<input id="fP" type="number" min="20" max="300" step="5" inputmode="numeric"></label>
+    <label for="fCh">Cheat meals per week<select id="fCh"><option value="1">1 per week</option><option value="2">2 per week</option><option value="3">3 per week</option></select></label>
+  </div>
+  <p class="err" id="fErr"></p>
+  <div class="row"><button class="btn l" id="fDel">Delete profile</button><button class="btn" id="fNew">New profile</button><button class="btn" data-close id="fX">Close</button><button class="btn pr" id="fSave">Save</button></div>
+</div></div>
+
+<div class="dlg" id="dCmp" hidden role="dialog" aria-modal="true" aria-labelledby="tCmp"><div class="box">
+  <h2 id="tCmp">Compare dishes</h2>
+  <div class="scroll" id="ctab"></div>
+  <div class="row"><button class="btn" id="cclr">Clear comparison</button><button class="btn pr" data-close>Done</button></div>
+</div></div>
+
+<script>
+{
+const O=[
+["mcd","McDonald's","Burgers","#c0392b"],["kfc","KFC","Fried chicken","#a5281b"],["bk","Burger King","Burgers","#d35400"],
+["sub","Subway","Subs & salads","#1d7f45"],["dom","Domino's","Pizza","#1f5fa8"],["ph","Pizza Hut","Pizza","#b3261e"],
+["lap","La Pino'z","Pizza","#7a3e9d"],["tb","Taco Bell","Mexican","#6b3fa0"],["wow","Wow! Momo","Momos","#c2185b"],
+["fas","Faasos","Wraps","#e65100"],["beh","Behrouz Biryani","Biryani","#5d4037"],["box","Box8","Indian meals","#c62828"],
+["eat","EatFit","Healthy bowls","#2e7d32"],["hal","Haldiram's","North Indian & snacks","#b71c1c"],["srb","Saravana Bhavan","South Indian","#8d6e00"],
+["sag","Sagar Ratna","South Indian","#9e5b00"],["sbx","Starbucks","Café","#00704a"],["ccd","Café Coffee Day","Café","#8b1a1a"],
+["twc","Third Wave Coffee","Café","#37474f"],["blu","Blue Tokai","Café","#1e4d8c"],["tim","Tim Hortons","Café","#a31f24"],
+["dnk","Dunkin'","Café","#d4570b"],["chy","Chaayos","Chai café","#4e6b1f"],["cp","Chai Point","Chai café","#b04a00"],
+["hola","Hola Pizza","Pizza","#b8452e"],["wch","Wow! China","Chinese","#a61d24"],["gfb","Good Flippin' Burgers","Burgers","#d9771e"],
+["cab","California Burrito","Mexican","#b5332a"],["es","EatSure","Multi-brand meals","#5e35b1"],["pop","Popeyes","Fried chicken","#d35b14"],
+["wen","Wendy's","Burgers","#b0182f"],["bbk","Biryani By Kilo","Biryani","#6d4c41"],["gvp","Goli Vada Pav","Mumbai snacks","#e07b00"],
+["jk","Jumboking","Vada pav & sandwiches","#c2461b"],["kev","Keventers","Shakes & coffee","#9c1f5a"]];
+/* [outlet,name,diet v|vg|n,cat m|s|z|c,kcal,protein,carbs,fat,fibre,sugar,sodium mg,calcium mg,iron mg,tip] */
+const I=[
+["mcd","McAloo Tikki burger, no mayo","v","m",300,8,47,9,4,6,560,60,2.0,"Ask for no mayo: saves about 70 kcal"],
+["mcd","Masala Grill Chicken burger","n","m",360,21,40,12,3,6,760,70,2.4,"Grilled patty; skip the cheese slice"],
+["mcd","Diet Coke","vg","z",1,0,0,0,0,0,30,0,0,"Zero sugar, zero calories"],
+["mcd","McCafé Americano","vg","c",10,1,1,0,0,0,10,5,0.1,"Skip the sugar sachets"],
+["mcd","McCafé Cappuccino, no sugar","v","c",110,6,9,5,0,9,90,200,0.1,"Sugar shown is natural milk sugar"],
+["kfc","Chicken Strips, 3 pc","n","s",270,21,15,14,1,0,760,15,0.8,"High protein; skip the dip"],
+["kfc","Hot Wings, 2 pc","n","s",180,12,6,12,0,0,430,10,0.6,"Pair with a zero-sugar drink, not fries"],
+["kfc","Chicken Rice Bowl","n","m",480,22,62,16,3,4,1100,40,2.0,"Salty: drink water and skip extra gravy"],
+["kfc","Pepsi Black","vg","z",0,0,0,0,0,0,25,0,0,"Zero sugar cola"],
+["bk","Chicken Tandoor Grill burger","n","m",380,20,42,14,3,7,820,60,2.2,"Ask for less sauce"],
+["bk","Crispy Veg burger, no mayo","v","m",330,8,48,11,4,6,600,50,2.0,"No mayo, add extra lettuce"],
+["bk","BK Café Americano","vg","c",10,1,1,0,0,0,10,5,0.1,"Black, no sugar"],
+["bk","Coke Zero","vg","z",1,0,0,0,0,0,30,0,0,"Zero sugar cola"],
+["sub","Roasted Chicken sub, 6-inch multigrain","n","m",330,24,42,7,5,6,780,60,2.8,"Load all veggies; mint or mustard sauce"],
+["sub","Paneer Tikka sub, 6-inch multigrain","v","m",420,19,48,16,6,7,900,300,3.0,"Skip the cheese slice; paneer has enough"],
+["sub","Chana Patty sub, 6-inch, vegan sauces","vg","m",380,14,58,9,9,7,720,90,3.6,"No cheese, no mayo: choose mint or sweet onion"],
+["sub","Roasted Chicken salad","n","m",170,22,12,4,4,7,480,40,1.4,"Best protein-per-calorie pick here"],
+["sub","Veggie Delite salad","vg","s",60,3,11,1,4,4,85,40,1.0,"Add a chana patty for protein"],
+["dom","Farmhouse, wheat thin crust, 2 medium slices","v","m",300,12,36,12,3,4,620,180,1.6,"Thin crust, no extra cheese"],
+["dom","Pepper Barbecue Chicken, thin crust, 2 slices","n","m",330,16,36,13,2,5,780,170,1.6,"Stop at 2 slices; skip garlic bread"],
+["dom","Coke Zero","vg","z",1,0,0,0,0,0,30,0,0,"Zero sugar cola"],
+["ph","Veggie Supreme, thin crust, 2 slices","v","m",320,13,36,13,3,4,640,190,1.6,"Thin crust; add jalapeños, not cheese"],
+["ph","Chicken Tikka, thin crust, 2 slices","n","m",340,18,34,14,2,4,780,170,1.8,"Thin crust, no cheese burst"],
+["ph","Pepsi Black","vg","z",0,0,0,0,0,0,25,0,0,"Zero sugar cola"],
+["lap","Veggie Farmhouse, thin crust, 2 slices","v","m",310,12,37,12,3,4,640,180,1.5,"Ask for less cheese"],
+["tb","Black bean & rice bowl, no sour cream","vg","m",420,13,70,10,11,4,900,90,4.0,"Skip sour cream and cheese: stays vegan"],
+["tb","Crunchy Taco, chicken","n","s",170,9,13,9,2,1,310,60,0.8,"Two tacos make a light meal"],
+["wow","Steamed veg momos, 6 pc","vg","m",230,7,38,5,3,2,540,30,1.4,"Steamed, not fried or pan-fried"],
+["wow","Steamed chicken momos, 6 pc","n","m",280,16,34,8,2,2,620,30,1.6,"Go easy on the mayo dip; red chutney is lighter"],
+["fas","Paneer Tikka wrap, whole wheat","v","m",420,18,44,19,4,4,880,280,2.2,"Ask for less mayo"],
+["fas","Chicken Tikka wrap, whole wheat","n","m",390,24,42,13,4,4,900,60,2.4,"Whole wheat base, no extra sauce"],
+["beh","Chicken biryani, half portion","n","m",520,26,62,18,3,2,980,40,2.6,"Half portion; add raita for protein"],
+["beh","Raita","v","s",80,4,6,4,0,5,60,130,0.1,"Cools the spice, adds calcium"],
+["box","Dal khichdi","vg","m",380,14,60,8,8,2,720,60,3.0,"Ask for no ghee on top"],
+["box","Rajma chawal","vg","m",480,15,82,9,10,3,780,70,4.2,"Great fibre; keep the rice to one portion"],
+["eat","Grilled chicken quinoa bowl","n","m",420,32,38,14,7,4,700,70,3.5,"One of the best balanced meals listed"],
+["eat","Paneer protein bowl","v","m",450,26,34,22,6,5,650,380,2.8,"High protein and calcium"],
+["eat","Chana chaat salad","vg","s",260,11,38,6,10,5,480,60,3.2,"High fibre, keeps you full"],
+["hal","Idli sambar, 2 idli","vg","m",220,8,42,2,5,3,560,40,1.8,"Light and steamed; skip extra chutney"],
+["hal","Dhokla, 4 pc","v","s",180,7,28,5,2,6,520,40,1.2,"Steamed besan snack"],
+["hal","Masala chaas","v","z",45,2,4,2,0,4,380,100,0.1,"No added sugar; sugar is from milk"],
+["hal","Nimbu pani, unsweetened","vg","z",10,0,3,0,0,1,300,5,0.1,"Ask for no sugar syrup"],
+["srb","Idli, 3 pc with sambar","vg","m",290,10,58,2,6,3,640,50,2.4,"Sambar adds protein and fibre"],
+["srb","Plain dosa with sambar","vg","m",260,6,44,6,4,3,520,30,1.8,"Ask for no ghee"],
+["srb","Filter coffee, no sugar","v","c",70,3,6,3,0,6,50,110,0.1,"Ask for unsweetened"],
+["sag","Masala dosa, no butter","vg","m",360,8,56,11,5,3,620,40,2.0,"No butter; extra sambar"],
+["sag","Vegetable uttapam","vg","m",300,8,50,7,5,4,560,40,2.2,"Veg topping adds fibre"],
+["sbx","Caffè Americano, tall","vg","c",15,1,2,0,0,0,10,10,0,"Black, no syrup"],
+["sbx","Cold Brew, unsweetened, tall","vg","c",5,0,0,0,0,0,10,0,0,"No classic syrup"],
+["sbx","Cappuccino with almond milk, tall","vg","c",60,2,5,3,1,3,95,180,0.4,"Unsweetened, no syrup"],
+["sbx","Tandoori Chicken panini","n","m",360,20,40,12,2,3,820,80,2.0,"Pair with black coffee"],
+["ccd","Americano","vg","c",10,1,1,0,0,0,10,5,0.1,"No sugar"],
+["ccd","Chicken tikka sandwich, multigrain","n","m",340,20,38,11,4,4,820,60,2.0,"Ask for less butter"],
+["twc","Pour-over, black","vg","c",5,0,1,0,0,0,5,5,0,"Zero sugar"],
+["twc","Oat milk latte, unsweetened","vg","c",120,3,14,6,1,6,110,220,0.8,"No added syrup"],
+["blu","Cold brew, black","vg","c",5,0,0,0,0,0,10,0,0,"Zero sugar"],
+["blu","Flat white, no sugar","v","c",110,6,9,6,0,9,85,210,0.1,"Small cup, no sugar"],
+["tim","Americano","vg","c",10,1,1,0,0,0,10,5,0.1,"Black, no sugar"],
+["dnk","Hot black coffee","vg","c",5,0,1,0,0,0,5,5,0,"Black, no sugar"],
+["chy","Desi chai, no sugar","v","c",90,4,8,4,0,8,60,140,0.2,"Ask for unsweetened"],
+["chy","Lemongrass green tea","vg","c",2,0,0,0,0,0,5,0,0,"Zero sugar"],
+["chy","Poha","vg","m",250,5,42,7,3,2,420,20,2.0,"Ask for less oil and no sev"],
+["cp","Ginger chai, no sugar","v","c",80,4,7,4,0,7,55,130,0.2,"Ask for unsweetened"],
+["cp","Lemon green tea","vg","c",2,0,0,0,0,0,5,0,0,"Zero sugar"],
+["cp","Vegetable poha","vg","m",240,5,40,7,3,2,400,20,1.9,"Skip the bhujia topping"],
+["hola","Veggie thin crust, 2 slices","v","m",300,12,36,12,3,4,620,180,1.5,"Thin crust; ask for less cheese"],
+["hola","Chicken tikka thin crust, 2 slices","n","m",330,17,35,13,2,4,760,170,1.7,"Stop at 2 slices; skip the dips"],
+["hola","Coke Zero","vg","z",1,0,0,0,0,0,30,0,0,"Zero sugar cola"],
+["wch","Veg clear soup","vg","s",70,3,10,2,2,3,780,20,0.8,"Clear soup, not manchow or hot and sour"],
+["wch","Chicken and veg stir-fry with steamed rice","n","m",480,24,62,14,4,6,1100,40,2.2,"Steamed rice, not fried rice; ask for less sauce"],
+["wch","Chilli paneer, dry, half plate","v","s",300,15,14,20,2,5,820,280,1.6,"Dry, not gravy"],
+["gfb","Grilled chicken burger, light sauce","n","m",420,30,38,15,2,6,780,60,2.4,"Ask for sauce on the side"],
+["gfb","Lettuce-wrapped grilled chicken burger","n","m",260,28,6,13,2,3,640,50,1.6,"Bun swapped for lettuce: far fewer carbs"],
+["gfb","Grilled mushroom burger","v","m",380,12,44,16,3,6,700,150,2.0,"Skip the extra cheese"],
+["cab","Chicken burrito bowl, no sour cream","n","m",520,36,58,14,11,4,1050,120,4.0,"Skip queso; add extra fajita veggies"],
+["cab","Bean and veg burrito bowl, no cheese","vg","m",460,15,76,10,14,5,980,100,4.5,"No cheese or sour cream keeps it vegan"],
+["cab","Chicken salad bowl","n","m",330,32,18,14,8,4,820,90,2.8,"Salad base instead of rice"],
+["es","Rajma rice bowl","vg","m",470,15,80,9,10,3,760,70,4.0,"Brand on EatSure depends on your city"],
+["es","Paneer tikka rice bowl","v","m",500,22,60,18,5,4,880,300,2.6,"Ask for less gravy"],
+["es","Grilled chicken bowl","n","m",450,32,48,13,5,4,820,60,2.8,"Pick brown rice if offered"],
+["pop","Chicken tenders, 3 pc","n","s",340,26,18,18,1,0,980,20,1.0,"Fried: pair with a salad, not fries"],
+["pop","Pepsi Black","vg","z",0,0,0,0,0,0,25,0,0,"Zero sugar cola"],
+["wen","Grilled chicken sandwich","n","m",370,28,38,10,2,7,820,80,2.4,"Grilled, not crispy; skip mayo"],
+["wen","Classic veggie burger, no mayo","v","m",380,9,52,15,4,7,680,60,2.2,"No mayo; add extra lettuce and tomato"],
+["wen","Diet Coke","vg","z",1,0,0,0,0,0,30,0,0,"Zero sugar cola"],
+["bbk","Chicken dum biryani, 250 g","n","m",480,24,58,16,2,2,900,40,2.4,"One 250 g serving from a shared handi; add raita"],
+["bbk","Veg dum biryani, 250 g","v","m",420,10,66,13,5,4,820,80,2.4,"Add raita for protein"],
+["bbk","Burhani raita","v","s",90,4,7,5,0,5,80,140,0.1,"Adds protein and calcium"],
+["gvp","Vada pav, single","v","m",290,6,40,12,3,4,520,40,2.0,"Have one; skip the fried chillies"],
+["gvp","Masala corn cup","v","s",150,4,24,5,3,6,300,30,0.6,"Ask for less butter"],
+["jk","Vada pav, no butter","v","m",280,6,40,11,3,4,500,40,2.0,"No butter on the pav"],
+["jk","Veg grilled sandwich, no cheese","v","m",280,8,42,9,5,5,640,60,2.0,"Grilled, no cheese"],
+["kev","Cold coffee, no added sugar","v","c",180,9,15,9,0,14,140,320,0.2,"Ask for no sugar and no ice cream; sugar shown is from milk"],
+["sbx","Teavana green tea, tall","vg","c",0,0,0,0,0,0,0,0,0,"Zero sugar"],
+["sbx","Cold brew with oat milk, unsweetened, tall","vg","c",70,1,9,3,1,3,80,120,0.4,"No syrup"],
+["sbx","Tandoori paneer roll","v","m",380,16,40,17,3,4,780,260,1.8,"Pair with black coffee or green tea"]
+].map((a,i)=>({id:"i"+i,o:a[0],n:a[1],d:a[2],c:a[3],k:a[4],P:a[5],C:a[6],F:a[7],fb:a[8],su:a[9],na:a[10],ca:a[11],fe:a[12],tip:a[13]}));
+
+
+const OM=Object.fromEntries(O.map(o=>[o[0],o]));
+const cl=x=>Math.max(0,Math.min(100,Math.round(x)));
+const isDrink=it=>it.c==="z"||it.c==="c";
+const VEGRE=/salad|veg|sprout|sambar|rajma|chana|bean|corn|mushroom|stir-fry|uttapam|khichdi|dal|poha|farmhouse|supreme|bowl/i;
+for(const it of I){
+  it.s=isDrink(it)?cl(95-it.su*3-Math.max(0,it.k-20)/4):cl(35+it.P/it.k*500+it.fb*2.5-it.su*1.2-Math.max(0,it.na-500)/40-Math.max(0,it.k-450)/15);
+  it.vg=!isDrink(it)&&VEGRE.test(it.n);
+}
+/* treats for the cheat popup: [outlet, name, diet, kcal, smart tip] */
+const T=[["mcd","McSpicy Chicken burger","n",450,"Skip the large fries; pair with Diet Coke"],["mcd","McFlurry Oreo, regular","v",330,"The regular size is plenty"],["kfc","Hot & Crispy chicken, 2 pc","n",520,"Two pieces, not a bucket"],["bk","Whopper","n",640,"Share the fries"],["bk","Veg Whopper","v",560,"Have it with a zero-sugar drink"],["dom","Cheese burst pizza, 2 slices","v",480,"Stop at two slices"],["ph","Pan pizza, 2 slices","v",500,"Skip the garlic bread"],["pop","Classic chicken sandwich","n",700,"Eat slowly; skip the sides"],["cab","Chicken burrito, full","n",900,"Save half for later"],["beh","Chicken biryani, full","n",900,"Share it, add raita"],["kev","Classic chocolate shake, regular","v",450,"Regular, not large"],["sbx","Java Chip Frappuccino, tall","v",300,"Tall, not venti"],["gvp","Cheese vada pav","v",380,"One is enough"],["wow","Pan-fried chicken momos, 6 pc","n",420,"Go easy on the mayo dip"],["tb","Crunchwrap, veg","v",530,"No extra cheese sauce"]];
+const SEG=[["Protein","var(--lime)","25 g or more"],["Fibre","var(--amb)","8 g or more"],["Veggies","var(--grn)","salad, veg or beans"],["Smart carbs","var(--sky)","under 55% of calories"],["Low sugar & salt","var(--cor)","sugar ≤10 g, sodium ≤1000 mg"]];
+const GC={A:"#c8ff3c",B:"#3ddc84",C:"#ffc53d",D:"#ff8c4a",E:"#ff504a",X:"#b18cff"};
+const grade=s=>s>=85?"A":s>=70?"B":s>=55?"C":s>=40?"D":"E";
+const sum=(L,k)=>Math.round(L.reduce((a,x)=>a+(+x[k]||0),0)*10)/10;
+function mealScore(L){
+  const t={k:sum(L,"k"),P:sum(L,"P"),C:sum(L,"C"),F:sum(L,"F"),fb:sum(L,"fb"),su:sum(L,"su"),na:sum(L,"na")};
+  const food=L.some(x=>x.food!==false);
+  if(!food||t.k<=0)return{t,parts:null,s:null,g:null};
+  const sh=t.C*4/t.k;
+  const parts=[Math.min(1,t.P/25),Math.min(1,t.fb/8),L.some(x=>x.vg)?1:0,sh<=.55?1:Math.max(0,1-(sh-.55)/.2),Math.max(0,1-Math.max(0,t.su-10)/20-Math.max(0,t.na-1000)/1000)];
+  const s=Math.round(parts.reduce((a,b)=>a+b,0)*20);
+  return{t,parts,s,g:grade(s)};
+}
+function fixes(parts,diet){
+  if(!parts)return[];
+  const f=[];
+  if(parts[0]<1)f.push(diet==="vegan"?"add chana, rajma or a bean patty":diet==="veg"?"add paneer or curd":diet==="nonveg"?"add grilled chicken or an egg":"add chicken, paneer or chana");
+  if(parts[1]<1)f.push("add sprouts, beans or a whole-wheat base");
+  if(parts[2]<1)f.push("add a side salad or veg topping");
+  if(parts[3]<1)f.push("swap to thin crust or half rice");
+  if(parts[4]<1)f.push("skip sugary drinks and extra sauce");
+  return f;
+}
+function ring(ms,size){
+  const r=size*.38,c=2*Math.PI*r,L=c/5-c*.025,sw=size*.12,h=size/2;
+  let s=`<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${ms.s==null?"No score yet":"Meal score "+ms.s+" of 100, grade "+ms.g}"><g transform="rotate(-90 ${h} ${h})">`;
+  SEG.forEach((g,i)=>{const v=ms.parts?ms.parts[i]:0,off=-(i*c/5);
+    s+=`<circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="#2a3034" stroke-width="${sw}" stroke-dasharray="${L} ${c-L}" stroke-dashoffset="${off}"/>`;
+    if(v>0)s+=`<circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="${g[1]}" stroke-width="${sw}" stroke-dasharray="${L*v} ${c-L*v}" stroke-dashoffset="${off}"/>`;});
+  s+=`</g>`;
+  if(ms.s==null)s+=`<text x="${h}" y="${h+size*.08}" text-anchor="middle" font-size="${size*.26}" font-weight="700" fill="#9aa5a0">–</text>`;
+  else{s+=`<text x="${h}" y="${h+(size>=90?size*.05:size*.11)}" text-anchor="middle" font-size="${size*.34}" font-weight="800" fill="${GC[ms.g]}">${ms.g}</text>`;
+    if(size>=90)s+=`<text x="${h}" y="${h+size*.24}" text-anchor="middle" font-size="${size*.13}" font-weight="600" fill="#9aa5a0">${ms.s}/100</text>`;}
+  return s+`</svg>`;
+}
+
+/* ---------- storage: profiles on this device ---------- */
+const KEY="healteasi.v2";
+let DB={cur:null,profiles:{}};
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d);};
+const today=()=>ymd(new Date());
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.profiles)DB=s;}catch(e){}
+if(!Object.keys(DB.profiles).length){
+  let old={};try{old=JSON.parse(localStorage.getItem("healteasi")||"{}")||{};}catch(e){}
+  const id=uid();DB.profiles[id]={id,name:"",gk:old.gk||2000,gp:old.gp||70,cpw:1,d:old.d||"all",plate:Array.isArray(old.plate)?old.plate:[],log:[],fresh:true};DB.cur=id;
+}
+if(!DB.profiles[DB.cur])DB.cur=Object.keys(DB.profiles)[0];
+const P=()=>DB.profiles[DB.cur];
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
+for(const p of Object.values(DB.profiles))p.plate=(p.plate||[]).filter(id=>I.some(x=>x.id===id));
+
+const st={c:"all",o:null,q:"",sort:"score",cmp:[],sel:today(),mon:null,page:"home",editId:null};
+const dietOk=it=>{const d=P().d;return d==="all"||(d==="veg"&&it.d!=="n")||(d==="vegan"&&it.d==="vg")||(d==="nonveg"&&it.d==="n");};
+const esc=t=>String(t).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const ini=n=>(n||"?").replace(/[^A-Za-z ]/g,"").split(" ").filter(Boolean).map(w=>w[0]).join("").slice(0,2).toUpperCase()||"?";
+const mkc={v:"mk",vg:"mk vg",n:"mk n"},dl={v:"Veg",vg:"Vegan",n:"Non-veg"};
+const $=id=>document.getElementById(id);
+const byId=id=>I.find(x=>x.id===id);
+const fmtD=s=>parse(s).toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});
+const weekStart=s=>{const d=parse(s),k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return ymd(d);};
+const cheatsUsed=s=>{const w=weekStart(s);const e=new Date(parse(w));e.setDate(e.getDate()+7);const we=ymd(e);return P().log.filter(x=>x.cheat&&x.date>=w&&x.date<we).length;};
+const cheatsLeft=s=>Math.max(0,(P().cpw||1)-cheatsUsed(s));
+const slotNow=()=>{const h=new Date().getHours();return h<11?"Breakfast":h<16?"Lunch":h<19?"Snack":"Dinner";};
+const SV={score:(a,b)=>b.s-a.s,protein:(a,b)=>b.P-a.P,kcal:(a,b)=>a.k-b.k,sugar:(a,b)=>a.su-b.su,fibre:(a,b)=>b.fb-a.fb};
+
+function boosts(it){
+  if(isDrink(it))return[];
+  const b=[];
+  if(it.P<15)b.push(it.d==="n"?"Low protein: add extra grilled chicken or an egg, about +10–12 g protein":it.d==="v"?"Low protein: add paneer (about 50 g) or curd, about +7–9 g protein":"Low protein: add chana, rajma or a bean patty, about +6–7 g protein");
+  if(it.fb<4)b.push("Low fibre: add a salad, sprouts or extra veggies, about +3–4 g fibre");
+  if(it.na>850)b.push("High salt: skip extra sauce and seasoning, and drink water");
+  return b;
+}
+
+/* ---------- views ---------- */
+function home(){
+  const base=I.filter(dietOk);
+  const tile=(id,name,sub,col,L,cls="")=>{
+    const best=[...L].filter(x=>!isDrink(x)).sort(SV.score)[0]||[...L].sort(SV.score)[0];
+    return `<button class="tile ${cls}" data-o="${id}"${L.length?"":" disabled"}><span class="r"><span class="av" style="background:${col}">${esc(id==="all"?"ALL":ini(name))}</span><span><b>${esc(name)}</b><small>${esc(sub)}</small></span><span class="n">${L.length}<span>picks</span></span></span><span class="best">${best?`Top pick: <strong>${esc(best.n)}</strong> · ${best.k} kcal`:"No picks for this food type"}</span></button>`;
+  };
+  return `<h2>Choose an outlet</h2><p class="sub">${O.length} chains across India. Pick one to see its healthier dishes and zero-sugar drinks, then build your plate.</p>
+  <div class="tiles">${tile("all","All outlets","Every healthy pick","#3b4a1a",base,"allt")}${O.map(o=>tile(o[0],o[1],o[2],o[3],base.filter(x=>x.o===o[0]))).join("")}</div>`;
+}
+function card(it){
+  const o=OM[it.o],cal=it.P*4+it.C*4+it.F*9||1,inP=P().plate.includes(it.id),inC=st.cmp.includes(it.id);
+  const sc=it.s>=70?["s1","Top pick"]:it.s>=50?["s2","Good"]:["s3","Sometimes"];
+  const bs=boosts(it),food=!isDrink(it);
+  const m=(l,v,u,cls="")=>`<div class="${cls}">${l}<b>${v} ${u}</b></div>`;
+  return `<article class="card"><div class="ct1"><span class="${mkc[it.d]}" title="${dl[it.d]}" aria-label="${dl[it.d]}"></span><div><h3>${esc(it.n)}</h3><div class="on">${esc(o[1])}</div></div><span class="sc ${sc[0]}">${sc[1]} · ${it.s}</span></div>
+  <div class="kc"><b>${it.k}</b><span>kcal per serving</span></div>
+  <div class="bar" aria-hidden="true"><i class="pP" style="width:${it.P*4/cal*100}%"></i><i class="pC" style="width:${it.C*4/cal*100}%"></i><i class="pF" style="width:${it.F*9/cal*100}%"></i></div>
+  <div class="mac">${m("Protein",it.P,"g")}${m("Carbs",it.C,"g")}${m("Fat",it.F,"g")}</div>
+  <div class="mic">${m("Fibre",it.fb,"g",food&&it.fb<4?"lo":"")}${m("Sugar",it.su,"g",it.su>8?"hi":"")}${m("Sodium",it.na,"mg",it.na>850?"hi":"")}${m("Calcium",it.ca,"mg")}${m("Iron",it.fe,"mg")}</div>
+  <p class="tip"><em>Order tip:</em> ${esc(it.tip)}</p>
+  ${bs.length?`<ul class="boost" aria-label="Make it healthier">${bs.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+  <div class="acts"><button class="add${inP?" in":""}" data-a="${it.id}" aria-pressed="${inP}">${inP?"On my plate ✓":"+ Add to plate"}</button><button class="cmp${inC?" in":""}" data-cm="${it.id}" aria-pressed="${inC}">${inC?"Comparing":"Compare"}</button></div></article>`;
+}
+function list(){
+  const q=st.q.trim().toLowerCase(),o=st.o;
+  const L=I.filter(it=>dietOk(it)&&(o==="all"||it.o===o)&&(st.c==="all"||it.c===st.c)&&(!q||(it.n+" "+OM[it.o][1]).toLowerCase().includes(q))).sort(SV[st.sort]);
+  const tabs=[["all","Everything"],["m","Meals"],["s","Snacks & sides"],["z","Zero-sugar drinks"],["c","Coffee & tea"]];
+  return `<button class="bk" id="back">← All outlets</button>
+  <h2>${q?`Results for “${esc(st.q.trim())}”`:"Healthy picks at "+esc(o==="all"?"all outlets":OM[o][1])}</h2>
+  <div class="tabs">${tabs.map(t=>`<button class="tab" data-c="${t[0]}" aria-pressed="${st.c===t[0]}">${esc(t[1])}</button>`).join("")}</div>
+  <div class="leg"><span><i class="pP"></i>Protein</span><span><i class="pC"></i>Carbs</span><span><i class="pF"></i>Fat</span><span>bar = share of calories</span></div>
+  <div class="grid">${L.length?L.map(card).join(""):`<div class="empty">Nothing here for this filter. Try another tab or switch the food type to All.</div>`}</div>`;
+}
+function dayInfo(s){
+  const E=P().log.filter(x=>x.date===s);
+  const reg=E.filter(x=>!x.cheat&&x.s!=null);
+  const avg=reg.length?Math.round(reg.reduce((a,x)=>a+x.s,0)/reg.length):null;
+  const cheat=E.some(x=>x.cheat);
+  return{E,avg,g:avg!=null?grade(avg):(cheat?"X":null),cheat,k:sum(E,"k"),P:sum(E,"P")};
+}
+function streak(){
+  const d=new Date();let n=0;
+  if(!P().log.some(x=>x.date===ymd(d)))d.setDate(d.getDate()-1);
+  for(;;){const i=dayInfo(ymd(d));if(!i.E.length)break;if(i.avg!=null&&i.avg<55)break;n++;d.setDate(d.getDate()-1);}
+  return n;
+}
+function logView(){
+  const p=P(),t=today();
+  if(!st.mon)st.mon=t.slice(0,7);
+  const [y,mo]=st.mon.split("-").map(Number),first=new Date(y,mo-1,1),days=new Date(y,mo,0).getDate(),lead=(first.getDay()+6)%7;
+  let cells="";
+  for(let i=0;i<lead;i++)cells+=`<span class="dy out" aria-hidden="true"></span>`;
+  for(let d=1;d<=days;d++){const s=`${y}-${pad(mo)}-${pad(d)}`,i=dayInfo(s);
+    cells+=`<button class="dy${i.g?" g"+i.g:""}${s===t?" today":""}${s===st.sel?" sel":""}${s>t?" fut":""}" data-day="${s}" aria-label="${fmtD(s)}${i.g?", grade "+(i.g==="X"?"cheat day":i.g):", nothing logged"}">${d}${i.g&&i.g!=="X"?`<span class="g">${i.g}</span>`:""}${i.cheat?`<span class="cm" title="Cheat meal"></span>`:""}</button>`;}
+  const wk=[];const ws=parse(weekStart(t));for(let i=0;i<7;i++){const d=new Date(ws);d.setDate(d.getDate()+i);const a=dayInfo(ymd(d)).avg;if(a!=null)wk.push(a);}
+  const wAvg=wk.length?Math.round(wk.reduce((a,b)=>a+b,0)/wk.length):null;
+  const di=dayInfo(st.sel),mName=first.toLocaleDateString("en-IN",{month:"long",year:"numeric"});
+  const meter=(l,v,tg,u)=>{const pc=tg?v/tg*100:0;return `<div>${l}: <b>${v}</b> of ${tg} ${u}<div class="m"><i class="${pc>100?"ov":""}" style="width:${Math.min(100,pc)}%"></i></div></div>`;};
+  const order=["Breakfast","Lunch","Snack","Dinner"];
+  const ents=[...di.E].sort((a,b)=>order.indexOf(a.slot)-order.indexOf(b.slot)||a.ts-b.ts);
+  return `<h2>${esc(p.name||"My")}${p.name?"'s":""} log</h2><p class="sub">Every logged meal gets a ring grade. Days with an average of C or better keep your streak going, and cheat meals never break it.</p>
+  <div class="stats"><div class="stat"><b>${streak()}</b><span>day healthy streak</span></div><div class="stat"><b style="color:${wAvg!=null?GC[grade(wAvg)]:"var(--mut)"}">${wAvg!=null?grade(wAvg):"–"}</b><span>this week's grade${wAvg!=null?" · "+wAvg+"/100":""}</span></div><div class="stat v"><b>${cheatsLeft(t)} of ${p.cpw||1}</b><span>cheat meals left this week</span></div></div>
+  <div class="lg"><section class="cal" aria-label="Calendar"><div class="ch1"><h3>${esc(mName)}</h3><button id="mPrev" aria-label="Previous month">‹</button><button id="mNext" aria-label="Next month">›</button></div>
+  <div class="cg">${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(x=>`<span class="h">${x}</span>`).join("")}${cells}</div>
+  <div class="clg"><span><i class="gA"></i>A</span><span><i class="gB"></i>B</span><span><i class="gC"></i>C</span><span><i class="gD"></i>D</span><span><i class="gE"></i>E</span><span><i class="gX"></i>Cheat day</span></div></section>
+  <section class="day" aria-label="Selected day"><div class="dh"><h3>${esc(fmtD(st.sel))}</h3>${di.g?`<span class="sc ${di.g==="X"?"":"s1"}" style="color:${GC[di.g]};background:rgba(255,255,255,.06)">${di.g==="X"?"Cheat day":"Day grade "+di.g+" · "+di.avg}</span>`:""}<button class="btn pr" id="addE">+ Add entry</button></div>
+  ${ents.length?`<ul class="ent">${ents.map(e=>`<li>${e.cheat?`<span class="av" style="width:44px;height:44px;background:#3a2d5c;color:var(--vio);font-size:13px">CHEAT</span>`:ring({s:e.s,g:e.s!=null?grade(e.s):null,parts:e.parts},44)}<div class="x"><b>${esc(e.slot)}${e.cheat?`<span class="tag">cheat</span>`:""}</b><small>${esc(e.name)}</small><small>${e.cheat&&!e.P&&!e.C&&!e.F?"Planned treat, enjoyed guilt-free":e.P+" g protein · "+e.C+" g carbs · "+e.F+" g fat"}</small></div><span class="k">${e.k} kcal</span><button class="del" data-del="${e.id}" aria-label="Delete ${esc(e.slot)} entry">✕</button></li>`).join("")}</ul>`:`<div class="empty" style="margin-bottom:12px">Nothing logged ${st.sel===t?"today":"on this day"} yet. Build a plate from an outlet and tap Log meal, or add an entry.</div>`}
+  <div class="gl">${meter("Calories",di.k,p.gk,"kcal")}${meter("Protein",di.P,p.gp,"g")}</div></section></div>`;
+}
+const NOTE=`<p class="note">Nutrition is approximate, per serving, based on the chains' published nutrition information where available and standard recipes otherwise. Menus change by city and season, so check the outlet's own nutrition card before ordering. Dish score 0–100: more protein and fibre per calorie, less sugar and salt.</p>`;
+
+function view(){
+  const p=P();
+  $("view").innerHTML=st.page==="log"?logView():(st.o?list():home())+NOTE;
+  $("filters").hidden=st.page==="log";
+  for(const b of $("diet").children)b.setAttribute("aria-pressed",b.dataset.d===p.d);
+  $("nOut").setAttribute("aria-current",st.page==="log"?"false":"page");
+  $("nLog").setAttribute("aria-current",st.page==="log"?"page":"false");
+  $("nCheat").textContent=`Cheat meal · ${cheatsLeft(today())} left`;
+  $("pAv").textContent=ini(p.name);$("pNm").textContent=p.name||"Profile";
+  plate();
+}
+function plateItems(){return P().plate.map(byId).filter(Boolean).map(x=>({...x,food:!isDrink(x)}));}
+function plate(){
+  const L=plateItems();
+  $("cmpb").hidden=st.cmp.length<2;
+  $("plate").hidden=!L.length&&st.cmp.length<2;
+  $("logM").hidden=!L.length;
+  const ms=mealScore(L),t=ms.t,p=P();
+  $("ringB").innerHTML=ring(ms,64);$("ringB").hidden=!L.length;
+  $("tot").innerHTML=L.length?`<span><b>${t.k}</b> kcal</span><span><b>${t.P} g</b> protein</span><span><b>${t.C} g</b> carbs</span><span><b>${t.F} g</b> fat</span><span><b>${t.fb} g</b> fibre</span><span><b>${t.su} g</b> sugar</span>`:`<span>${st.cmp.length} dishes picked to compare</span>`;
+  const fx=fixes(ms.parts,p.d);
+  $("miss").innerHTML=!L.length?"":ms.s==null?`<span>Only drinks so far. Add food to score the meal.</span>`:fx.length?`<span>Meal score <b style="color:${GC[ms.g]}">${ms.s}/100</b>. To complete it:</span>${fx.map(f=>`<b>${esc(f)}</b>`).join("")}`:`<span class="ok">Complete meal: all five parts covered.</span>`;
+  const g=(l,v,tg,u)=>{const pc=tg?v/tg*100:0;return `<div>${l}: <b>${v}</b> of ${tg} ${u} (${Math.round(pc)}% of the day)<div class="m"><i class="${pc>100?"ov":""}" style="width:${Math.min(100,pc)}%"></i></div></div>`;};
+  $("gl").innerHTML=L.length?g("Calories",t.k,p.gk,"kcal")+g("Protein",t.P,p.gp,"g"):"";
+}
+function scoreDlg(){
+  const ms=mealScore(plateItems());
+  $("sbody").innerHTML=ring(ms,150)+`<ul>${SEG.map((g,i)=>{const v=ms.parts?ms.parts[i]:0;return `<li><i style="background:${g[1]}"></i>${g[0]}<span>${Math.round(v*20)}/20 · ${esc(g[2])}</span></li>`;}).join("")}</ul>`;
+  open("dScore");
+}
+let lastFocus=null;
+function open(id){lastFocus=document.activeElement;$(id).hidden=false;const f=$(id).querySelector("input,select,button.pr,button");f&&f.focus();}
+function close(id){$(id).hidden=true;lastFocus&&lastFocus.focus&&lastFocus.focus();}
+function setCheatBox(box,txt,date){const left=cheatsLeft(date);box.disabled=!left;if(!left)box.checked=false;$(txt).textContent=left?`This is my cheat meal (${left} left this week)`:"No cheat meals left this week; the next one unlocks on Monday";}
+
+function compare(){
+  const [a,b]=st.cmp.map(byId);if(!a||!b)return;
+  const rows=[["Calories","k","kcal",-1],["Protein","P","g",1],["Carbs","C","g",0],["Fat","F","g",-1],["Fibre","fb","g",1],["Sugar","su","g",-1],["Sodium","na","mg",-1],["Calcium","ca","mg",1],["Iron","fe","mg",1],["Health score","s","",1]];
+  const cell=(x,y,dir)=>dir&&x!==y&&(dir>0?x>y:x<y)?"w":"";
+  const wa=rows.filter(r=>cell(a[r[1]],b[r[1]],r[3])).length,wb=rows.filter(r=>cell(b[r[1]],a[r[1]],r[3])).length;
+  const v=a.s===b.s?"Both score the same; pick by taste.":(a.s>b.s?a:b).n+" is the healthier pick.";
+  $("ctab").innerHTML=`<table><thead><tr><th>Per serving</th><th>${esc(a.n)}<br><span class="on">${esc(OM[a.o][1])}</span></th><th>${esc(b.n)}<br><span class="on">${esc(OM[b.o][1])}</span></th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td class="${cell(a[r[1]],b[r[1]],r[3])}">${a[r[1]]} ${r[2]}</td><td class="${cell(b[r[1]],a[r[1]],r[3])}">${b[r[1]]} ${r[2]}</td></tr>`).join("")}<tr><td>Better on</td><td>${wa} of ${rows.length}</td><td>${wb} of ${rows.length}</td></tr></tbody></table><p class="tip" style="margin-top:12px"><em>Verdict:</em> ${esc(v)} Lime marks the better value in each row.</p>`;
+  open("dCmp");
+}
+function cheatDlg(){
+  const t=today(),p=P(),used=cheatsUsed(t),n=p.cpw||1,left=Math.max(0,n-used);
+  $("chSub").textContent=`You get ${n} cheat meal${n>1?"s":""} a week (Monday to Sunday). ${left?left+" left this week.":"All used this week; the next one unlocks on Monday."}`;
+  $("chTk").innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<used?"used":""}" aria-label="${i<used?"used":"available"}">${i+1}</i>`).join("");
+  $("chMsg").textContent=left?"It's planned, so it's part of the plan. Enjoy every bite, then make your next meal a full ring.":"Great week of choices. Your next treat unlocks on Monday.";
+  const d=p.d,L=T.filter(x=>d==="all"||(d==="nonveg"&&x[2]==="n")||(d!=="nonveg"&&x[2]!=="n"&&d!=="vegan"));
+  $("chList").innerHTML=L.length?L.map((x,i)=>`<div><span class="av" style="background:${OM[x[0]][3]};width:38px;height:38px;font-size:15px">${esc(ini(OM[x[0]][1]))}</span><span><b>${esc(x[1])}</b><small>${esc(OM[x[0]][1])} · ${esc(x[4])}</small></span><span class="k">${x[3]} kcal</span><button class="btn vio" data-tr="${T.indexOf(x)}"${left?"":" disabled"}>Log it</button></div>`).join(""):`<div class="empty">No vegan treats listed yet. You can add your own with + Add entry in My log and tick cheat meal.</div>`;
+  $("chErr").textContent="";
+  open("dCheat");
+}
+function proDlg(){
+  const p=P();
+  $("pList").innerHTML=Object.values(DB.profiles).map(x=>`<li class="${x.id===DB.cur?"cur":""}"><span class="av" style="background:#3b4a1a;width:34px;height:34px;font-size:15px">${esc(ini(x.name))}</span><b>${esc(x.name||"Unnamed")}</b><small class="on">${x.log.length} entries</small>${x.id===DB.cur?`<span class="on">Active</span>`:`<button class="btn" data-sw="${x.id}">Switch</button>`}</li>`).join("");
+  st.editId=p.id;$("pfT").textContent=p.fresh?"Welcome! Set up your profile":"Edit "+(p.name||"profile");
+  $("fName").value=p.name;$("fK").value=p.gk;$("fP").value=p.gp;$("fCh").value=String(p.cpw||1);$("fErr").textContent="";
+  $("fDel").hidden=Object.keys(DB.profiles).length<2;
+  open("dPro");$("fName").focus();
+}
+function route(){const h=location.hash.slice(1);st.page=h==="log"?"log":"home";st.o=(h==="all"||OM[h])?h:null;if(!st.o)st.c="all";view();window.scrollTo(0,0);}
+const go=h=>{if(h)location.hash=h;else{history.pushState("",document.title,location.pathname+location.search);route();}};
+const togglePlate=id=>{const p=P();p.plate=p.plate.includes(id)?p.plate.filter(x=>x!==id):[...p.plate,id];persist();};
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>=0?Math.round(v*10)/10:0;};
+
+$("diet").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;P().d=b.dataset.d;persist();view();});
+$("q").addEventListener("input",e=>{st.q=e.target.value;if(st.q.trim()&&!st.o)go("all");else view();});
+$("sort").addEventListener("change",e=>{st.sort=e.target.value;view();});
+$("nOut").addEventListener("click",()=>go(null));
+$("nLog").addEventListener("click",()=>go("log"));
+$("nCheat").addEventListener("click",cheatDlg);
+$("nPro").addEventListener("click",proDlg);
+$("view").addEventListener("click",e=>{
+  const t=e.target.closest(".tile");if(t&&!t.disabled){go(t.dataset.o);return;}
+  if(e.target.closest("#back")){st.q="";$("q").value="";go(null);return;}
+  const tb=e.target.closest(".tab");if(tb){st.c=tb.dataset.c;view();return;}
+  const a=e.target.closest(".add");if(a){togglePlate(a.dataset.a);view();return;}
+  const c=e.target.closest(".cmp");if(c){const id=c.dataset.cm;st.cmp=st.cmp.includes(id)?st.cmp.filter(x=>x!==id):[...st.cmp,id].slice(-2);view();if(st.cmp.length===2)compare();return;}
+  const dy=e.target.closest(".dy[data-day]");if(dy){st.sel=dy.dataset.day;view();return;}
+  if(e.target.closest("#mPrev")||e.target.closest("#mNext")){const [y,m]=st.mon.split("-").map(Number),d=new Date(y,m-1+(e.target.closest("#mPrev")?-1:1),1);st.mon=`${d.getFullYear()}-${pad(d.getMonth()+1)}`;view();return;}
+  if(e.target.closest("#addE")){for(const f of ["eName","eK","eP","eC","eF","eFb","eSu"])$(f).value="";$("eVeg").checked=false;$("eCheat").checked=false;$("eSlot").value=slotNow();$("eDate").value=st.sel;$("eDate").max=today();setCheatBox($("eCheat"),"eCheatT",st.sel);$("eErr").textContent="";open("dEnt");return;}
+  const dl=e.target.closest("[data-del]");if(dl){const p=P();p.log=p.log.filter(x=>x.id!==dl.dataset.del);persist();view();}
+});
+$("ringB").addEventListener("click",scoreDlg);
+$("clr").addEventListener("click",()=>{P().plate=[];persist();view();});
+$("cmpb").addEventListener("click",compare);
+$("cclr").addEventListener("click",()=>{st.cmp=[];close("dCmp");view();});
+$("logM").addEventListener("click",()=>{const L=plateItems(),ms=mealScore(L);$("logSum").textContent=`${L.length} item${L.length>1?"s":""} · ${ms.t.k} kcal · ${ms.s==null?"drinks only":"grade "+ms.g+" ("+ms.s+"/100)"}`;$("lSlot").value=slotNow();$("lDate").value=today();$("lDate").max=today();$("lCheat").checked=false;setCheatBox($("lCheat"),"lCheatT",today());$("lErr").textContent="";open("dLog");});
+$("lDate").addEventListener("change",()=>setCheatBox($("lCheat"),"lCheatT",$("lDate").value||today()));
+$("eDate").addEventListener("change",()=>setCheatBox($("eCheat"),"eCheatT",$("eDate").value||today()));
+$("lSave").addEventListener("click",()=>{
+  const L=plateItems();if(!L.length)return;const date=$("lDate").value;
+  if(!date||date>today()){$("lErr").textContent="Pick today or an earlier date.";return;}
+  const ms=mealScore(L),cheat=$("lCheat").checked&&cheatsLeft(date)>0;
+  P().log.push({id:uid(),date,slot:$("lSlot").value,name:L.map(x=>x.n+" ("+OM[x.o][1]+")").join(", "),k:ms.t.k,P:ms.t.P,C:ms.t.C,F:ms.t.F,fb:ms.t.fb,su:ms.t.su,na:ms.t.na,s:cheat?null:ms.s,parts:cheat?null:ms.parts,cheat,ts:Date.now()});
+  P().plate=[];persist();close("dLog");st.sel=date;st.mon=date.slice(0,7);go("log");
+});
+$("eSave").addEventListener("click",()=>{
+  const name=$("eName").value.trim(),date=$("eDate").value,k=num("eK");
+  if(!name){$("eErr").textContent="Write what you ate.";$("eName").focus();return;}
+  if(!$("eK").value||k<=0){$("eErr").textContent="Add the calories (an estimate is fine).";$("eK").focus();return;}
+  if(!date||date>today()){$("eErr").textContent="Pick today or an earlier date.";return;}
+  const it={k,P:num("eP"),C:num("eC"),F:num("eF"),fb:num("eFb"),su:num("eSu"),na:0,vg:$("eVeg").checked,food:true};
+  const ms=mealScore([it]),cheat=$("eCheat").checked&&cheatsLeft(date)>0;
+  P().log.push({id:uid(),date,slot:$("eSlot").value,name,k,P:it.P,C:it.C,F:it.F,fb:it.fb,su:it.su,na:0,s:cheat?null:ms.s,parts:cheat?null:ms.parts,cheat,ts:Date.now()});
+  persist();close("dEnt");st.sel=date;st.mon=date.slice(0,7);view();
+});
+$("chList").addEventListener("click",e=>{
+  const b=e.target.closest("[data-tr]");if(!b)return;const t=today();
+  if(!cheatsLeft(t)){$("chErr").textContent="No cheat meals left this week.";return;}
+  const x=T[+b.dataset.tr];
+  P().log.push({id:uid(),date:t,slot:slotNow(),name:x[1]+" ("+OM[x[0]][1]+")",k:x[3],P:0,C:0,F:0,fb:0,su:0,na:0,s:null,parts:null,cheat:true,ts:Date.now()});
+  persist();close("dCheat");st.sel=t;st.mon=t.slice(0,7);go("log");view();
+});
+$("dPro").addEventListener("click",e=>{
+  const g=e.target.closest("[data-g]");if(g){const [k,p]=g.dataset.g.split(",");$("fK").value=k;$("fP").value=p;return;}
+  const sw=e.target.closest("[data-sw]");if(sw){DB.cur=sw.dataset.sw;persist();close("dPro");st.sel=today();view();}
+});
+$("fSave").addEventListener("click",()=>{
+  const n=$("fName").value.trim(),k=+$("fK").value,pp=+$("fP").value;
+  if(!n){$("fErr").textContent="Add a name for this profile.";$("fName").focus();return;}
+  if(!(k>=800&&k<=5000)){$("fErr").textContent="Calories should be between 800 and 5000.";return;}
+  if(!(pp>=20&&pp<=300)){$("fErr").textContent="Protein should be between 20 and 300 g.";return;}
+  const p=DB.profiles[st.editId];Object.assign(p,{name:n,gk:Math.round(k),gp:Math.round(pp),cpw:+$("fCh").value,fresh:false});
+  DB.cur=p.id;persist();close("dPro");view();
+});
+$("fNew").addEventListener("click",()=>{const id=uid();DB.profiles[id]={id,name:"",gk:2000,gp:70,cpw:1,d:"all",plate:[],log:[],fresh:true};DB.cur=id;persist();view();proDlg();});
+let delArm=false;
+$("fDel").addEventListener("click",()=>{
+  if(!delArm){delArm=true;$("fDel").textContent="Tap again to delete";$("fErr").textContent="This removes the profile and its whole log from this device.";return;}
+  delArm=false;$("fDel").textContent="Delete profile";delete DB.profiles[DB.cur];DB.cur=Object.keys(DB.profiles)[0];persist();close("dPro");view();
+});
+for(const d of document.querySelectorAll(".dlg")){
+  d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-close]"))close(d.id);});
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")for(const d of document.querySelectorAll(".dlg:not([hidden])"))close(d.id);});
+window.addEventListener("hashchange",route);
+route();
+if(P().fresh)proDlg();
+}
+</script>
+</body>
+</html>
