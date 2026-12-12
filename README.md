@@ -8,10 +8,10 @@ Project **06/60** in the Nikita & Rugved series · [All our projects](https://ni
 
 ## Features
 
-- **35 chains, 96 dishes.** McDonald's, KFC, Burger King, Subway, Domino's, Pizza Hut, Starbucks, Haldiram's, Wow! Momo, California Burrito, Biryani By Kilo, Goli Vada Pav, Keventers and more, shown as an outlet grid.
+- **35 chains, 272 dishes and drinks.** McDonald's, KFC, Burger King, Subway, Domino's, Pizza Hut, Starbucks, Haldiram's, Wow! Momo, California Burrito, Biryani By Kilo, Goli Vada Pav, Keventers and more, shown as an outlet grid.
 - **Veg / Vegan / Non-veg toggle.** Uses the Indian veg and non-veg marks.
 - **Full nutrition label on every dish.** Calories, protein, carbs, fat, fibre, sugar, sodium, calcium and iron, plus a health score, an ordering tip, and suggestions like adding chicken, paneer or chana when protein is low, or a salad when fibre is low.
-- **Zero-sugar drinks and coffee & tea** tabs for every outlet.
+- **Zero-sugar drinks and coffee & tea** tabs, shown under any food type.
 - **Search and sort** by healthiest, most protein, fewest calories, least sugar or most fibre.
 - **Compare two dishes** side by side, with the better value in each row marked.
 - **My plate with a meal score.** A five-part ring (protein, fibre, veggies, smart carbs, low sugar & salt) with an A–E grade in the middle, and what to add to complete the meal.

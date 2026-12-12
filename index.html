@@ -3,8 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HealthEasi</title>
-<meta name="description" content="HealthEasi is a healthy-ordering app and food tracker for fast food chains in India. Choose an outlet, filter veg, vegan or non-veg, build a plate scored by a five-part ring with an A to E grade, log meals or manual entries, and follow a calendar with healthy-day streaks and a weekly cheat meal allowance. Profiles are saved on the device. Dark sporty look like a fitness tracker with lime accents. Project 06 of a 60-project series.">
+<title>HealthEasi: healthy picks at India's fast food chains</title>
+<meta name="description" content="Find the healthier dishes and zero-sugar drinks at 35 fast food chains in India, with full nutrition for each. Build a plate scored A to E, set calorie and protein goals, and keep a food log with streaks and a weekly cheat meal.">
+<meta name="theme-color" content="#0c0e0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c0e0f'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23c8ff3c' stroke-width='5' stroke-dasharray='49 7.5' transform='rotate(-80 16 16)'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://healtheasi.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HealthEasi">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://healtheasi.vercel.app/">
+<meta property="og:title" content="HealthEasi: healthy picks at India's fast food chains">
+<meta property="og:description" content="Healthier dishes and zero-sugar drinks at 35 chains, with full nutrition, a meal score and a food log.">
+<meta property="og:image" content="https://healtheasi.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HealthEasi: healthy picks at India's fast food chains, with a meal score ring">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -48,6 +62,7 @@ button:disabled{cursor:not-allowed;opacity:.5}
 .sr input{flex:1 1 180px}
 main{padding:20px max(4vw,16px);max-width:1320px;margin:0 auto}
 h2{font:700 28px/1.1 "Barlow Condensed",sans-serif;margin:0}
+h2:focus{outline:none}
 h3{margin:0}
 .sub{color:var(--mut);margin:4px 0 16px;font-size:15px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
@@ -130,7 +145,7 @@ h3{margin:0}
 .fl label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
 .fl .wide{grid-column:1/-1}
 .fl input,.fl select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px;width:100%}
-.chk{display:flex!important;align-items:center;gap:10px;grid-template-columns:none!important;color:var(--ink)!important}
+.chk{display:flex!important;align-items:center;gap:10px;min-height:44px;grid-template-columns:none!important;color:var(--ink)!important}
 .chk input{width:22px;height:22px;min-height:0;accent-color:var(--lime)}
 .pre{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .pre button{border:1px solid var(--line);background:var(--sf2);border-radius:999px;min-height:40px;padding:0 12px;font-size:14px}
@@ -204,7 +219,7 @@ td.w{color:var(--lime);font-weight:700}
 @media(max-width:600px){.tr div{flex-wrap:wrap}.tr div>span:nth-child(2){flex:1 1 55%}.tr .btn{flex:1 0 100%}.sb li{flex-wrap:wrap}.sb li span{white-space:normal;flex-basis:100%;margin-left:18px}}
 .dt{display:none}
 .av.lgo{background:#fff;overflow:hidden}.av.lgo img{width:100%;height:100%;object-fit:contain;display:block}
-@media(max-width:600px){.seg{flex-wrap:nowrap;width:100%;box-sizing:border-box}.tile .r{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center}.tile .r>span:nth-child(2){grid-column:1/-1;grid-row:2;min-width:0}.tile .n{justify-self:end;font-size:20px}.tile .n span{display:inline;margin-left:4px}.tile b{font-size:15px}.pl1 .bt .btn{display:flex;align-items:center;justify-content:center}.seg button{flex:1;justify-content:center;padding:0 6px;gap:5px;font-size:14px;white-space:nowrap}.nav{gap:6px}.nav button{padding:0 10px;font-size:14px;min-height:40px}.plate{padding:8px 14px;gap:10px;align-items:center}.plate .ring{width:48px;height:48px}.pl1{gap:6px 10px}.pl1 strong{font-size:18px}.pl1 .t{gap:4px 10px;font-size:12.5px}.pl1 .t b{font-size:14px}.pl1 .bt{margin-left:0;width:100%}.pl1 .bt .btn{flex:1;min-height:38px}.dt{display:flex}.plate:not(.open) .miss,.plate:not(.open) .gl{display:none}}
+@media(max-width:600px){.sr input{flex-basis:100%}.seg{flex-wrap:nowrap;width:100%;box-sizing:border-box}.tile .r{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center}.tile .r>span:nth-child(2){grid-column:1/-1;grid-row:2;min-width:0}.tile .n{justify-self:end;font-size:20px}.tile .n span{display:inline;margin-left:4px}.tile b{font-size:15px}.pl1 .bt .btn{display:flex;align-items:center;justify-content:center}.seg button{flex:1;justify-content:center;padding:0 6px;gap:5px;font-size:14px;white-space:nowrap}.nav{gap:6px}.nav button{padding:0 10px;font-size:14px;min-height:40px}.plate{padding:8px 14px;gap:10px;align-items:center}.plate .ring{width:48px;height:48px}.pl1{gap:6px 10px}.pl1 strong{font-size:18px}.pl1 .t{gap:4px 10px;font-size:12.5px}.pl1 .t b{font-size:14px}.pl1 .bt{margin-left:0;width:100%}.pl1 .bt .btn{flex:1;min-height:38px}.dt{display:flex}.plate:not(.open) .miss,.plate:not(.open) .gl{display:none}}
 .buddy{position:fixed;right:max(2vw,14px);bottom:calc(var(--pbh,0px) + 14px);z-index:6;color:var(--lime);pointer-events:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.7));transition:bottom .25s ease}
 .buddy svg{display:block;width:44px;height:64px}
 .buddy .fa{transform-box:view-box;transform-origin:26.5px 29px;animation:curl 1.8s ease-in-out infinite}
@@ -232,7 +247,7 @@ td.w{color:var(--lime);font-weight:700}
       <button data-d="nonveg" aria-pressed="false"><span class="mk n"></span>Non-veg</button>
     </div>
     <div class="sr">
-      <input id="q" type="search" placeholder="Search any dish or outlet" aria-label="Search">
+      <input id="q" type="search" placeholder="Search dish or outlet" aria-label="Search any dish or outlet">
       <select id="sort" aria-label="Sort by">
         <option value="score">Healthiest first</option>
         <option value="protein">Most protein</option>
@@ -446,7 +461,184 @@ const I=[
 ["kev","Cold coffee, no added sugar","v","c",180,9,15,9,0,14,140,320,0.2,"Ask for no sugar and no ice cream; sugar shown is from milk"],
 ["sbx","Teavana green tea, tall","vg","c",0,0,0,0,0,0,0,0,0,"Zero sugar"],
 ["sbx","Cold brew with oat milk, unsweetened, tall","vg","c",70,1,9,3,1,3,80,120,0.4,"No syrup"],
-["sbx","Tandoori paneer roll","v","m",380,16,40,17,3,4,780,260,1.8,"Pair with black coffee or green tea"]
+["sbx","Tandoori paneer roll","v","m",380,16,40,17,3,4,780,260,1.8,"Pair with black coffee or green tea"],
+/* added 2026-12: more dishes per chain, appended so saved plates keep their ids */
+["mcd","McVeggie burger","v","m",426,9,52,20,4,6,650,80,2.2,"Ask for less sauce; a Protein Plus slice adds about 5 g protein"],
+["mcd","McChicken burger","n","m",431,15,44,22,2,5,840,60,2,"Ask for less mayo: the sauce carries most of the fat"],
+["mcd","McEgg burger","n","m",290,13,34,11,2,4,600,70,2,"Steamed egg patty: lighter than the fried burgers"],
+["mcd","Filet-O-Fish","n","m",340,14,38,14,1,4,560,100,1.4,"Ask for half the tartar sauce"],
+["mcd","Chicken McNuggets, 6 pc","n","s",270,15,16,16,1,0,520,15,0.8,"Six pieces with a zero-sugar drink, not fries"],
+["mcd","Veg Pizza McPuff","v","s",230,5,28,11,2,3,430,60,1.4,"It's fried: one is enough"],
+["mcd","Fries, small","v","s",230,3,30,11,3,0,190,10,0.6,"Small, not medium: about 120 kcal less"],
+["mcd","Big Spicy Paneer Wrap","v","m",650,22,60,36,4,6,1250,400,2.6,"Big and salty: share it or have half"],
+["mcd","McCafé Latte, no sugar","v","c",150,8,12,8,0,12,115,280,0.1,"Regular size; sugar shown is from milk"],
+["mcd","McCafé Iced Americano","vg","c",10,1,1,0,0,0,10,5,0.1,"Ask for no sugar syrup"],
+["kfc","Classic Chicken Zinger burger","n","m",450,25,44,19,2,6,980,60,2.2,"Ask for less mayo; pair with Pepsi Black"],
+["kfc","Veg Zinger burger","v","m",420,10,50,20,4,6,880,80,2,"Fried veg patty: skip the cheese slice"],
+["kfc","Veg Rice Bowl","v","m",450,10,66,16,4,4,1000,60,2,"Salty gravy: drink water, skip extra sauce"],
+["kfc","Chicken Popcorn, regular","n","s",290,17,18,17,1,0,800,20,1,"Regular, not large; share it"],
+["kfc","Chicken Longer","n","m",380,14,42,17,2,5,760,40,1.8,"Smaller burger: a lighter pick than the Zinger"],
+["kfc","Veg Longer","v","m",340,7,44,15,3,5,640,40,1.6,"Pair with a zero-sugar drink, not fries"],
+["kfc","Hot & Crispy chicken, 1 pc","n","s",260,20,8,16,0,0,640,15,0.8,"One piece with a rice bowl, not a bucket"],
+["kfc","Chicken Strips, 5 pc","n","m",450,35,25,23,1,0,1260,25,1.3,"High protein but salty: skip the dip"],
+["bk","Chicken Whopper Jr","n","m",380,18,38,17,2,6,760,60,2,"Junior size; ask for less mayo"],
+["bk","Veg Whopper Jr","v","m",360,9,44,16,4,6,700,60,2,"Junior size; skip the cheese"],
+["bk","Crispy Chicken burger","n","m",410,15,44,19,2,6,800,50,1.8,"Ask for less mayo; pair with Coke Zero"],
+["bk","Veg Surprise burger","v","m",300,6,42,12,3,5,540,40,1.6,"Small and light: a good starter-size burger"],
+["bk","Paneer Royale burger","v","m",520,18,52,26,3,6,980,260,2,"Paneer gives protein but it's fried: skip the cheese"],
+["bk","Fries, regular","v","s",280,3,36,14,3,0,360,10,0.8,"Regular, not large; skip the peri-peri dust for less salt"],
+["bk","BK Café Cappuccino, no sugar","v","c",120,6,10,6,0,9,95,210,0.1,"Regular, no added sugar"],
+["sub","Tandoori Chicken Tikka sub, 6-inch multigrain","n","m",340,22,42,9,5,6,860,60,2.6,"Load the veggies; mint is lighter than chipotle"],
+["sub","Veggie Delite sub, 6-inch multigrain","vg","m",230,8,42,3,5,6,420,60,2.4,"Add a chana patty or paneer for protein"],
+["sub","Corn & Peas sub, 6-inch multigrain","v","m",300,10,54,5,8,7,560,60,2.6,"Fibre-rich; mint or mustard sauce"],
+["sub","Egg & Cheese sub, 6-inch multigrain","n","m",380,20,42,14,5,6,820,200,3,"Skip the cheese: still about 17 g protein"],
+["sub","Chicken Tikka wrap","n","m",360,24,38,12,3,4,900,80,2.4,"Wraps carry more salt; pick mint sauce"],
+["sub","Paneer Tikka salad","v","m",280,16,14,18,4,6,600,300,1.6,"Salad base: high calcium, low carb"],
+["sub","Pepsi Black","vg","z",0,0,0,0,0,0,25,0,0,"Zero sugar cola"],
+["dom","Margherita, wheat thin crust, 2 medium slices","v","m",270,11,34,10,2,3,520,190,1.2,"Add veg toppings, not extra cheese"],
+["dom","Veggie Paradise, thin crust, 2 slices","v","m",290,11,36,11,3,4,600,180,1.5,"Load up on veg; skip the dips"],
+["dom","Peppy Paneer, thin crust, 2 slices","v","m",320,14,35,14,2,4,640,230,1.5,"Paneer adds protein; no cheese burst"],
+["dom","Indi Chicken Tikka, thin crust, 2 slices","n","m",340,17,36,14,2,4,800,170,1.7,"Thin crust; skip the garlic breadsticks"],
+["dom","Chicken Fiesta, thin crust, 2 slices","n","m",320,15,36,13,2,4,760,170,1.6,"Peppers and onion add crunch; stop at two"],
+["dom","Taco Mexicana, veg","v","s",300,7,34,15,3,3,560,90,1.6,"Fried shell: a snack, not a meal"],
+["ph","Margherita, thin crust, 2 slices","v","m",280,12,34,11,2,3,560,200,1.2,"Add jalapeños and onion for crunch"],
+["ph","Tandoori Paneer, thin crust, 2 slices","v","m",330,15,34,15,2,4,700,250,1.6,"Paneer for protein; skip the cheese dip"],
+["ph","Chicken Supreme, thin crust, 2 slices","n","m",350,19,34,15,2,4,820,170,1.8,"Stop at two slices"],
+["ph","Chicken wings, 4 pc","n","s",260,20,6,17,0,1,720,20,0.8,"A better side than garlic bread"],
+["lap","Margherita, thin crust, 2 slices","v","m",270,11,34,10,2,3,520,190,1.2,"Ask for less cheese"],
+["lap","Paneer Tikka pizza, thin crust, 2 slices","v","m",330,15,34,15,2,4,680,250,1.6,"Paneer adds protein; skip the cheese burst"],
+["lap","Chicken Tikka pizza, thin crust, 2 slices","n","m",340,18,34,14,2,4,780,170,1.8,"Two slices, no garlic bread"],
+["lap","Garden Delight, thin crust, 2 slices","v","m",290,11,36,11,3,4,600,180,1.5,"Extra veg toppings, less cheese"],
+["lap","Red sauce pasta, veg","v","m",420,12,64,13,5,9,780,120,2.4,"Red sauce is lighter than white"],
+["lap","Red sauce pasta, chicken","n","m",460,24,60,14,4,9,860,110,2.6,"Red sauce, not white; skip the garlic bread"],
+["tb","Crunchy Taco, veg","v","s",170,4,18,9,3,1,300,70,0.8,"Two tacos and a drink make a light meal"],
+["tb","Soft Taco, chicken","n","s",180,10,17,8,1,1,450,70,1,"Soft shell; skip the creamy sauce"],
+["tb","Chicken rice bowl, no sour cream","n","m",470,24,60,14,5,4,1100,90,2.8,"Skip sour cream and nacho cheese"],
+["tb","Bean burrito, no sour cream","v","m",380,13,56,11,9,3,950,150,3.2,"Beans give fibre; ask for less cheese"],
+["tb","Pepsi Black","vg","z",0,0,0,0,0,0,25,0,0,"Zero sugar cola"],
+["wow","Steamed paneer momos, 6 pc","v","m",270,11,34,10,2,2,560,180,1.4,"Steamed; red chutney, not mayo"],
+["wow","Steamed corn & cheese momos, 6 pc","v","m",260,8,36,9,2,3,520,140,1.2,"Steamed, not fried"],
+["wow","Chicken soup momos","n","m",300,18,36,9,2,2,1100,40,1.6,"Warm and filling, but salty: skip extra chutney"],
+["fas","Egg wrap, whole wheat","n","m",350,16,38,15,4,3,720,80,2.4,"Egg gives protein; ask for less mayo"],
+["fas","Classic Veg wrap, whole wheat","v","m",360,9,50,14,6,4,720,80,2.2,"Add a paneer filling for protein"],
+["fas","Chicken Seekh wrap, whole wheat","n","m",420,22,42,18,4,4,950,60,2.6,"Seekh is grilled; skip the extra sauce"],
+["fas","Chicken Tikka rice bowl","n","m",520,28,64,16,4,4,1050,60,2.6,"Ask for less gravy"],
+["fas","Paneer Tikka rice bowl","v","m",530,20,64,21,4,5,980,300,2.4,"Paneer for protein; skip fried sides"],
+["beh","Veg biryani, half portion","v","m",460,10,70,15,5,4,900,80,2.4,"Half portion; add raita for protein"],
+["beh","Paneer biryani, half portion","v","m",520,18,64,21,4,4,940,280,2.4,"Skip the fried onion topping"],
+["beh","Mutton biryani, half portion","n","m",600,28,60,27,3,2,1050,40,3.2,"Rich: share it or stick to half"],
+["beh","Chicken tikka kebab, 6 pc","n","s",280,34,6,13,1,2,820,40,1.6,"Best protein pick here; pair with raita"],
+["beh","Paneer tikka kebab, 6 pc","v","s",320,18,10,23,2,3,640,420,1.2,"High protein and calcium"],
+["box","Dal tadka with rice","v","m",450,15,72,10,8,3,800,60,3.4,"Dal is a good protein base; skip the papad"],
+["box","Chole with rice","v","m",520,16,84,12,12,5,900,90,4.6,"High fibre; skip extra ghee"],
+["box","Egg curry with rice","n","m",500,20,64,17,4,4,950,90,2.8,"Two eggs give protein; go easy on the rice"],
+["box","Chicken curry with rice","n","m",560,28,66,19,4,5,1050,60,2.8,"Ask for less gravy"],
+["box","Paneer butter masala with rice","v","m",620,18,66,30,4,8,1000,300,2.2,"Rich gravy: pick the smaller portion"],
+["eat","Grilled chicken salad","n","m",320,30,14,15,6,6,650,60,2.2,"Dressing on the side"],
+["eat","Egg bhurji with multigrain toast","n","m",300,24,30,9,5,4,650,60,2,"Very high protein for the calories"],
+["eat","Rajma brown rice bowl","vg","m",420,15,70,8,12,4,700,80,4,"Brown rice and rajma: lots of fibre"],
+["eat","Paneer tikka wrap, whole wheat","v","m",400,20,40,17,6,4,780,300,2.4,"Whole wheat base"],
+["eat","Sprouts salad","vg","s",180,10,28,3,8,4,300,50,2.6,"Fibre and protein in a light snack"],
+["eat","Masala chaas","v","z",45,2,4,2,0,4,380,100,0.1,"No added sugar; sugar is from milk"],
+["hal","Masala dosa","v","m",380,8,56,13,5,3,640,40,2,"Ask for less ghee; extra sambar"],
+["hal","Moong dal chilla, 2 pc","vg","m",280,14,36,8,6,2,520,50,2.6,"Protein-rich breakfast"],
+["hal","Dal makhani with 2 tandoori roti","v","m",560,18,72,22,12,4,900,140,4.2,"Ask for less butter on the dal"],
+["hal","Mini thali (dal, sabzi, 2 roti, rice)","v","m",650,20,98,19,12,6,1100,150,4.8,"Swap the rice for a roti; skip the sweet"],
+["hal","Paneer tikka, 6 pc","v","s",320,18,10,23,2,3,640,420,1.2,"High protein and calcium"],
+["hal","Sprouts chaat","vg","s",170,9,26,3,7,5,420,40,2.4,"Ask for less sweet chutney"],
+["srb","Pongal","v","m",380,10,52,14,3,1,560,40,1.8,"Ghee-rich: ask for less ghee"],
+["srb","Ragi dosa","vg","m",250,6,42,6,5,2,420,120,2.6,"Ragi adds calcium and fibre"],
+["srb","Onion uttapam","vg","m",320,8,52,8,4,4,560,40,2,"Veg topping adds fibre"],
+["srb","Mini meals (rice, sambar, rasam, 2 veg, curd)","v","m",650,18,108,15,10,8,1100,200,4,"Go easy on the rice; finish the curd and veg"],
+["srb","Medu vada, 2 pc, with sambar","vg","s",320,10,34,16,5,3,620,40,2.4,"Fried: have one vada with idli instead"],
+["srb","Buttermilk","v","z",40,2,4,2,0,4,300,100,0.1,"No added sugar; sugar is from milk"],
+["sag","Idli sambar, 2 idli","vg","m",220,8,42,2,5,3,560,40,1.8,"Steamed and light"],
+["sag","Rava idli, 2 pc","v","m",260,7,38,8,3,3,520,60,1.4,"Ask for no ghee on top"],
+["sag","Paneer dosa","v","m",430,16,52,17,4,4,700,300,2.2,"Paneer adds protein; skip the butter"],
+["sag","Lemon rice","vg","m",380,6,64,11,3,1,520,20,1.6,"Pair with curd or sambar for protein"],
+["sag","Medu vada, 2 pc, with sambar","vg","s",320,10,34,16,5,3,620,40,2.4,"Fried: one vada is enough"],
+["sag","Filter coffee, no sugar","v","c",70,3,6,3,0,6,50,110,0.1,"Ask for unsweetened"],
+["sag","Buttermilk","v","z",40,2,4,2,0,4,300,100,0.1,"No added sugar; sugar is from milk"],
+["sbx","Caffè Latte, tall, skimmed milk","v","c",100,9,14,0,0,14,140,320,0.1,"No syrup; sugar shown is from milk"],
+["sbx","Flat White, tall, no sugar","v","c",130,7,10,7,0,10,100,240,0.1,"No syrup"],
+["sbx","Grilled chicken sandwich, multigrain","n","m",330,22,36,10,4,4,780,70,2,"Pair with black coffee"],
+["sbx","Paneer tikka sandwich, multigrain","v","m",370,16,38,17,4,4,760,260,1.8,"Pair with green tea"],
+["ccd","Cappuccino, no sugar","v","c",110,6,9,5,0,9,90,200,0.1,"Regular size, no sugar"],
+["ccd","Café Latte, no sugar","v","c",150,8,12,8,0,12,115,280,0.1,"Skip the sugar sachets"],
+["ccd","Iced Americano","vg","c",10,1,1,0,0,0,10,5,0.1,"No sugar syrup"],
+["ccd","Veg grilled sandwich, multigrain","v","m",300,9,42,11,5,5,640,120,2,"Ask for less butter"],
+["ccd","Paneer tikka wrap","v","m",400,17,42,18,4,4,800,260,2,"Ask for less mayo"],
+["ccd","Egg mayo sandwich","n","m",360,14,36,18,3,4,680,90,2,"Ask for less mayo"],
+["twc","Cappuccino, no sugar","v","c",110,6,9,5,0,9,90,200,0.1,"Small, no sugar"],
+["twc","Cold brew, black","vg","c",5,0,0,0,0,0,10,0,0,"Zero sugar"],
+["twc","Chicken pesto sandwich","n","m",420,24,40,18,3,4,820,90,2.2,"Ask for less pesto mayo"],
+["twc","Paneer tikka sandwich","v","m",400,16,40,19,4,4,780,260,1.8,"Pair with black coffee"],
+["twc","Hummus veg sandwich, sourdough","vg","m",360,12,52,11,8,5,700,80,3,"Fibre-rich vegan pick"],
+["twc","Chicken & quinoa salad bowl","n","m",380,28,30,15,6,4,600,60,2.6,"Dressing on the side"],
+["blu","Americano","vg","c",10,1,1,0,0,0,10,5,0.1,"Black, no sugar"],
+["blu","Pour-over, black","vg","c",5,0,1,0,0,0,5,5,0,"Zero sugar"],
+["blu","Oat milk cappuccino, unsweetened","vg","c",120,3,14,6,1,6,110,220,0.8,"No syrup"],
+["blu","Chicken sandwich, sourdough","n","m",400,24,40,15,3,4,800,80,2.2,"Pair with black coffee"],
+["blu","Mushroom & cheese sandwich, sourdough","v","m",380,14,42,17,3,4,720,220,2,"Ask for less butter"],
+["blu","Avocado toast, sourdough","vg","m",330,8,36,17,8,3,520,40,2,"Good fats and fibre; add an egg if you eat eggs"],
+["tim","Cappuccino, no sugar","v","c",110,6,9,5,0,9,90,200,0.1,"Small, no sugar"],
+["tim","Iced Americano","vg","c",10,1,1,0,0,0,10,5,0.1,"No syrup"],
+["tim","Green tea","vg","c",2,0,0,0,0,0,5,0,0,"Zero sugar"],
+["tim","Chicken Tikka wrap","n","m",380,22,40,14,3,4,900,80,2.2,"Ask for less sauce"],
+["tim","Paneer Tikka wrap","v","m",400,16,42,18,4,4,820,260,2,"Ask for less sauce"],
+["tim","Grilled chicken sandwich","n","m",360,22,38,13,3,4,800,70,2,"Pair with black coffee"],
+["tim","Veg sandwich, multigrain","v","m",320,9,44,12,5,5,640,120,2,"Ask for less butter"],
+["dnk","Cappuccino, no sugar","v","c",110,6,9,5,0,9,90,200,0.1,"Small, no sugar"],
+["dnk","Iced Americano","vg","c",10,1,1,0,0,0,10,5,0.1,"No syrup"],
+["dnk","Egg & cheese sandwich","n","m",340,16,34,15,2,4,700,150,2,"Good protein for breakfast"],
+["dnk","Chicken tikka sandwich","n","m",360,20,40,13,3,4,820,70,2,"Pair with black coffee, not a donut"],
+["dnk","Paneer tikka sandwich","v","m",380,15,40,18,3,4,760,250,1.8,"Ask for less butter"],
+["dnk","Veg wrap","v","m",330,8,46,12,5,4,680,90,2,"Ask for less sauce"],
+["chy","Kulhad chai, no sugar","v","c",100,5,9,5,0,9,60,160,0.2,"Ask for unsweetened"],
+["chy","Upma","vg","m",260,6,40,8,4,2,480,30,1.6,"Ask for less oil"],
+["chy","Paneer tikka sandwich","v","m",380,16,40,17,4,4,760,260,1.8,"Ask for less butter"],
+["chy","Vada pav","v","m",290,6,40,12,3,4,520,40,2,"Have one, with unsweetened chai"],
+["chy","Nimbu pani, no sugar","vg","z",10,0,3,0,0,1,300,5,0.1,"Ask for no sugar syrup"],
+["cp","Filter coffee, no sugar","v","c",70,3,6,3,0,6,50,110,0.1,"Ask for unsweetened"],
+["cp","Upma","vg","m",260,6,40,8,4,2,480,30,1.6,"Ask for less oil"],
+["cp","Paneer tikka sandwich","v","m",380,16,40,17,4,4,760,260,1.8,"Pair with unsweetened chai"],
+["cp","Veg sandwich, multigrain","v","m",300,9,42,11,5,5,620,110,2,"Ask for less butter"],
+["cp","Masala chaas","v","z",45,2,4,2,0,4,380,100,0.1,"No added sugar; sugar is from milk"],
+["hola","Margherita, thin crust, 2 slices","v","m",270,11,34,10,2,3,520,190,1.2,"Add veg toppings, not cheese"],
+["hola","Paneer tikka thin crust, 2 slices","v","m",330,15,34,15,2,4,680,250,1.6,"Paneer adds protein"],
+["hola","BBQ chicken thin crust, 2 slices","n","m",340,17,37,13,2,6,780,170,1.6,"Stop at two slices"],
+["wch","Chicken clear soup","n","s",90,9,8,2,1,2,820,20,0.6,"Clear soup, not manchow"],
+["wch","Chilli chicken, dry, half plate","n","s",330,24,14,20,1,5,900,30,1.4,"Dry, not gravy; share it"],
+["wch","Veg stir-fry with steamed rice","vg","m",420,9,70,11,6,6,1000,60,2.2,"Steamed rice, not fried rice"],
+["wch","Kung pao chicken with steamed rice","n","m",520,28,60,18,3,6,1150,40,2.4,"Ask for less sauce"],
+["gfb","Grilled chicken salad","n","m",300,28,12,16,4,5,700,60,1.8,"Dressing on the side"],
+["gfb","Grilled paneer burger","v","m",450,18,44,22,3,6,780,300,2,"Grilled, not fried; skip the cheese"],
+["gfb","Fries, regular","v","s",300,4,38,15,3,0,380,10,0.8,"Share them"],
+["gfb","Diet Coke","vg","z",1,0,0,0,0,0,30,0,0,"Zero sugar cola"],
+["cab","Paneer burrito bowl, no sour cream","v","m",560,24,62,24,11,5,1000,300,3.6,"Skip queso; add fajita veggies"],
+["cab","Veg salad bowl with beans","vg","m",300,12,40,10,13,5,800,90,3.8,"Salad base, beans for protein"],
+["cab","Chicken soft tacos, 3 pc","n","m",430,30,40,16,5,3,900,120,2.6,"Salsa instead of sour cream"],
+["cab","Coke Zero","vg","z",1,0,0,0,0,0,30,0,0,"Zero sugar cola"],
+["es","Dal khichdi","vg","m",380,14,60,8,8,2,720,60,3,"Ask for no ghee on top"],
+["es","Chicken salad bowl","n","m",340,30,16,16,5,5,700,60,2,"Dressing on the side"],
+["es","Egg bhurji with 2 rotis","n","m",420,20,44,18,6,3,800,90,3,"Ask for less oil"],
+["es","Paneer wrap, whole wheat","v","m",420,18,42,20,5,4,820,280,2.2,"Ask for less mayo"],
+["es","Masala chaas","v","z",45,2,4,2,0,4,380,100,0.1,"No added sugar; sugar is from milk"],
+["pop","Chicken tenders, 5 pc","n","m",560,43,30,30,1,0,1630,30,1.6,"Very high protein, very salty: skip the fries"],
+["pop","Chicken wings, 4 pc","n","s",320,22,10,21,0,1,860,20,0.8,"Pair with a salad"],
+["pop","Chicken rice bowl","n","m",520,24,64,18,3,4,1150,40,2.2,"Salty: drink water"],
+["pop","Veg burger","v","m",420,9,52,20,4,6,780,60,2,"Skip the cheese and mayo"],
+["pop","Cajun fries, regular","v","s",320,4,40,16,4,0,620,15,0.8,"Share them; the seasoning is salty"],
+["wen","Spicy chicken sandwich","n","m",490,28,46,21,2,6,1150,60,2.4,"Fried: skip mayo and fries"],
+["wen","Chicken nuggets, 6 pc","n","s",280,14,16,18,1,0,560,15,0.8,"Six with a salad, not fries"],
+["wen","Fries, small","v","s",270,3,34,13,3,0,240,10,0.6,"Small size"],
+["bbk","Mutton dum biryani, 250 g","n","m",560,26,56,26,2,2,980,40,3,"Rich: one serving, add raita"],
+["bbk","Chicken tikka, 6 pc","n","s",280,34,6,13,1,2,820,40,1.6,"Grilled protein; pair with raita"],
+["bbk","Paneer tikka, 6 pc","v","s",320,18,10,23,2,3,640,420,1.2,"High protein and calcium"],
+["bbk","Dal makhani, 200 g","v","s",300,11,28,16,8,3,620,100,2.6,"Pair with roti, not more rice"],
+["gvp","Schezwan vada pav","v","m",320,6,44,13,3,6,700,40,2,"Spicier and a bit saltier: still have just one"],
+["jk","Paneer grilled sandwich","v","m",360,15,42,15,4,5,700,250,2,"Grilled; skip the extra cheese"],
+["jk","Schezwan vada pav","v","m",320,6,44,13,3,6,700,40,2,"Have just one"]
 ].map((a,i)=>({id:"i"+i,o:a[0],n:a[1],d:a[2],c:a[3],k:a[4],P:a[5],C:a[6],F:a[7],fb:a[8],su:a[9],na:a[10],ca:a[11],fe:a[12],tip:a[13]}));
 
 
@@ -454,13 +646,13 @@ const LOGO=new Set(["bbk","beh","bk","box","cab","ccd","cp","dnk","dom","eat","e
 const OM=Object.fromEntries(O.map(o=>[o[0],o]));
 const cl=x=>Math.max(0,Math.min(100,Math.round(x)));
 const isDrink=it=>it.c==="z"||it.c==="c";
-const VEGRE=/salad|veg|sprout|sambar|rajma|chana|bean|corn|mushroom|stir-fry|uttapam|khichdi|dal|poha|farmhouse|supreme|bowl/i;
+const VEGRE=/salad|veg|sprout|sambar|rajma|chana|chole|bean|corn|mushroom|stir-fry|uttapam|khichdi|dal|poha|farmhouse|supreme|bowl|thali|meals|garden|hummus|avocado|6-inch/i;
 for(const it of I){
   it.s=isDrink(it)?cl(95-it.su*3-Math.max(0,it.k-20)/4):cl(35+it.P/it.k*500+it.fb*2.5-it.su*1.2-Math.max(0,it.na-500)/40-Math.max(0,it.k-450)/15);
   it.vg=!isDrink(it)&&VEGRE.test(it.n);
 }
 /* treats for the cheat popup: [outlet, name, diet, kcal, smart tip] */
-const T=[["mcd","McSpicy Chicken burger","n",450,"Skip the large fries; pair with Diet Coke"],["mcd","McFlurry Oreo, regular","v",330,"The regular size is plenty"],["kfc","Hot & Crispy chicken, 2 pc","n",520,"Two pieces, not a bucket"],["bk","Whopper","n",640,"Share the fries"],["bk","Veg Whopper","v",560,"Have it with a zero-sugar drink"],["dom","Cheese burst pizza, 2 slices","v",480,"Stop at two slices"],["ph","Pan pizza, 2 slices","v",500,"Skip the garlic bread"],["pop","Classic chicken sandwich","n",700,"Eat slowly; skip the sides"],["cab","Chicken burrito, full","n",900,"Save half for later"],["beh","Chicken biryani, full","n",900,"Share it, add raita"],["kev","Classic chocolate shake, regular","v",450,"Regular, not large"],["sbx","Java Chip Frappuccino, tall","v",300,"Tall, not venti"],["gvp","Cheese vada pav","v",380,"One is enough"],["wow","Pan-fried chicken momos, 6 pc","n",420,"Go easy on the mayo dip"],["tb","Crunchwrap, veg","v",530,"No extra cheese sauce"]];
+const T=[["mcd","McSpicy Chicken burger","n",450,"Skip the large fries; pair with Diet Coke"],["mcd","McFlurry Oreo, regular","v",330,"The regular size is plenty"],["kfc","Hot & Crispy chicken, 2 pc","n",520,"Two pieces, not a bucket"],["bk","Whopper","n",640,"Share the fries"],["bk","Veg Whopper","v",560,"Have it with a zero-sugar drink"],["dom","Cheese burst pizza, 2 slices","v",480,"Stop at two slices"],["ph","Pan pizza, 2 slices","v",500,"Skip the garlic bread"],["pop","Classic chicken sandwich","n",700,"Eat slowly; skip the sides"],["cab","Chicken burrito, full","n",900,"Save half for later"],["beh","Chicken biryani, full","n",900,"Share it, add raita"],["kev","Classic chocolate shake, regular","v",450,"Regular, not large"],["sbx","Java Chip Frappuccino, tall","v",300,"Tall, not venti"],["gvp","Cheese vada pav","v",380,"One is enough"],["wow","Pan-fried chicken momos, 6 pc","n",420,"Go easy on the mayo dip"],["tb","Crunchwrap, veg","v",530,"No extra cheese sauce"],["wow","Pan-fried veg momos, 6 pc","vg",380,"Red chutney, not the mayo dip"],["hal","Pani puri, 6 pc","vg",250,"Ask for less sweet chutney"],["hal","Chole bhature","v",650,"Share the second bhatura"],["mcd","Fries, medium","v",340,"Medium, not large; pair with Diet Coke"]];
 const SEG=[["Protein","var(--lime)","25 g or more"],["Fibre","var(--amb)","8 g or more"],["Veggies","var(--grn)","salad, veg or beans"],["Smart carbs","var(--sky)","under 55% of calories"],["Low sugar & salt","var(--cor)","sugar ≤10 g, sodium ≤1000 mg"]];
 const GC={A:"#c8ff3c",B:"#3ddc84",C:"#ffc53d",D:"#ff8c4a",E:"#ff504a",X:"#b18cff"};
 const grade=s=>s>=85?"A":s>=70?"B":s>=55?"C":s>=40?"D":"E";
@@ -516,7 +708,7 @@ const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
 for(const p of Object.values(DB.profiles))p.plate=(p.plate||[]).filter(id=>I.some(x=>x.id===id));
 
 const st={c:"all",o:null,q:"",sort:"score",cmp:[],sel:today(),mon:null,page:"home",editId:null};
-const dietOk=it=>{const d=P().d;return d==="all"||(d==="veg"&&it.d!=="n")||(d==="vegan"&&it.d==="vg")||(d==="nonveg"&&it.d==="n");};
+const dietOk=it=>{const d=P().d;return d==="all"||(d==="veg"&&it.d!=="n")||(d==="vegan"&&it.d==="vg")||(d==="nonveg"&&(it.d==="n"||isDrink(it)));};
 const esc=t=>String(t).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const ini=n=>(n||"?").replace(/[^A-Za-z ]/g,"").split(" ").filter(Boolean).map(w=>w[0]).join("").slice(0,2).toUpperCase()||"?";
 const mkc={v:"mk",vg:"mk vg",n:"mk n"},dl={v:"Veg",vg:"Vegan",n:"Non-veg"};
@@ -542,8 +734,8 @@ function boosts(it){
 function home(){
   const base=I.filter(dietOk);
   const tile=(id,name,sub,col,L,cls="")=>{
-    const best=[...L].filter(x=>!isDrink(x)).sort(SV.score)[0]||[...L].sort(SV.score)[0];
-    return `<button class="tile ${cls}" data-o="${id}"${L.length?"":" disabled"}><span class="r">${LOGO.has(id)?`<span class="av lgo"><img src="logos/${id}.png" alt="" width="96" height="96" loading="lazy"></span>`:`<span class="av" style="background:${col}">${esc(id==="all"?"ALL":ini(name))}</span>`}<span><b>${esc(name)}</b><small>${esc(sub)}</small></span><span class="n">${L.length}<span>picks</span></span></span><span class="best">${best?`Top pick: <strong>${esc(best.n)}</strong> · ${best.k} kcal`:"No picks for this food type"}</span></button>`;
+    const best=[...L].filter(x=>!isDrink(x)).sort(SV.score)[0],pureVeg=id!=="all"&&!I.some(x=>x.o===id&&x.d==="n");
+    return `<button class="tile ${cls}" data-o="${id}"${L.length?"":" disabled"}><span class="r">${LOGO.has(id)?`<span class="av lgo"><img src="logos/${id}.png" alt="" width="96" height="96" loading="lazy"></span>`:`<span class="av" style="background:${col}">${esc(id==="all"?"ALL":ini(name))}</span>`}<span><b>${esc(name)}</b><small>${esc(sub)}</small></span><span class="n">${L.length}<span>${L.length===1?"pick":"picks"}</span></span></span><span class="best">${best?`Top pick: <strong>${esc(best.n)}</strong> · ${best.k} kcal`:P().d==="nonveg"&&pureVeg?"Pure veg outlet: drinks only":L.length?"Drinks only for this food type":"No picks for this food type"}</span></button>`;
   };
   return `<h2>Choose an outlet</h2><p class="sub">${O.length} chains across India. Pick one to see its healthier dishes and zero-sugar drinks, then build your plate.</p>
   <div class="tiles">${tile("all","All outlets","Every healthy pick","#3b4a1a",base,"allt")}${O.map(o=>tile(o[0],o[1],o[2],o[3],base.filter(x=>x.o===o[0]))).join("")}</div>`;
@@ -564,7 +756,7 @@ function card(it){
 }
 function list(){
   const q=st.q.trim().toLowerCase(),o=st.o;
-  const L=I.filter(it=>dietOk(it)&&(o==="all"||it.o===o)&&(st.c==="all"||it.c===st.c)&&(!q||(it.n+" "+OM[it.o][1]).toLowerCase().includes(q))).sort(SV[st.sort]);
+  const L=I.filter(it=>dietOk(it)&&(o==="all"||it.o===o)&&(st.c==="all"||it.c===st.c)&&(!q||(it.n+" "+OM[it.o][1]).toLowerCase().includes(q))).sort((a,b)=>(st.c==="all"?isDrink(a)-isDrink(b):0)||SV[st.sort](a,b));
   const tabs=[["all","Everything"],["m","Meals"],["s","Snacks & sides"],["z","Zero-sugar drinks"],["c","Coffee & tea"]];
   return `<button class="bk" id="back">← All outlets</button>
   <h2>${q?`Results for “${esc(st.q.trim())}”`:"Healthy picks at "+esc(o==="all"?"all outlets":OM[o][1])}</h2>
@@ -610,8 +802,15 @@ function logView(){
 }
 const NOTE=`<p class="note">Nutrition is approximate, per serving, based on the chains' published nutrition information where available and standard recipes otherwise. Menus change by city and season, so check the outlet's own nutrition card before ordering. Dish score 0–100: more protein and fibre per calorie, less sugar and salt.</p>`;
 
+/* Every change redraws the view. Put focus back on the same control, so keyboard and screen reader users keep their place. */
+function focusKey(el){
+  if(!el||!$("view").contains(el))return null;
+  if(el.id)return "#"+CSS.escape(el.id);
+  const a=[...el.attributes].find(x=>x.name.startsWith("data-"));
+  return a?`[${a.name}="${CSS.escape(a.value)}"]`:null;
+}
 function view(){
-  const p=P();
+  const p=P(),fk=focusKey(document.activeElement);
   $("view").innerHTML=st.page==="log"?logView():(st.o?list():home())+NOTE;
   $("filters").hidden=st.page==="log";
   for(const b of $("diet").children)b.setAttribute("aria-pressed",b.dataset.d===p.d);
@@ -620,6 +819,7 @@ function view(){
   $("nCheat").textContent=`Cheat meal · ${cheatsLeft(today())} left`;
   $("pAv").textContent=ini(p.name);$("pNm").textContent=p.name||"Profile";
   plate();
+  const back=fk&&document.querySelector(fk);if(back)back.focus({preventScroll:true});
 }
 function plateItems(){return P().plate.map(byId).filter(Boolean).map(x=>({...x,food:!isDrink(x)}));}
 function plate(){
@@ -659,7 +859,7 @@ function cheatDlg(){
   $("chSub").textContent=`You get ${n} cheat meal${n>1?"s":""} a week (Monday to Sunday). ${left?left+" left this week.":"All used this week; the next one unlocks on Monday."}`;
   $("chTk").innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<used?"used":""}" aria-label="${i<used?"used":"available"}">${i+1}</i>`).join("");
   $("chMsg").textContent=left?"It's planned, so it's part of the plan. Enjoy every bite, then make your next meal a full ring.":"Great week of choices. Your next treat unlocks on Monday.";
-  const d=p.d,L=T.filter(x=>d==="all"||(d==="nonveg"&&x[2]==="n")||(d!=="nonveg"&&x[2]!=="n"&&d!=="vegan"));
+  const d=p.d,L=T.filter(x=>d==="all"||(d==="nonveg"&&x[2]==="n")||(d==="veg"&&x[2]!=="n")||(d==="vegan"&&x[2]==="vg"));
   $("chList").innerHTML=L.length?L.map((x,i)=>`<div><span class="av" style="background:${OM[x[0]][3]};width:38px;height:38px;font-size:15px">${esc(ini(OM[x[0]][1]))}</span><span><b>${esc(x[1])}</b><small>${esc(OM[x[0]][1])} · ${esc(x[4])}</small></span><span class="k">${x[3]} kcal</span><button class="btn vio" data-tr="${T.indexOf(x)}"${left?"":" disabled"}>Log it</button></div>`).join(""):`<div class="empty">No vegan treats listed yet. You can add your own with + Add entry in My log and tick cheat meal.</div>`;
   $("chErr").textContent="";
   open("dCheat");
@@ -672,7 +872,9 @@ function proDlg(){
   $("fDel").hidden=Object.keys(DB.profiles).length<2;
   open("dPro");$("fName").focus();
 }
-function route(){const h=location.hash.slice(1);st.page=h==="log"?"log":"home";st.o=(h==="all"||OM[h])?h:null;if(!st.o)st.c="all";view();window.scrollTo(0,0);}
+let routed=false;
+function route(){const h=location.hash.slice(1);st.page=h==="log"?"log":"home";st.o=(h==="all"||OM[h])?h:null;if(!st.o)st.c="all";view();window.scrollTo(0,0);
+  const t=$("view").querySelector("h2");if(routed&&t&&!$("view").contains(document.activeElement)&&document.activeElement!==$("q")){t.tabIndex=-1;t.focus({preventScroll:true});}routed=true;}
 const go=h=>{if(h)location.hash=h;else{history.pushState("",document.title,location.pathname+location.search);route();}};
 const togglePlate=id=>{const p=P();p.plate=p.plate.includes(id)?p.plate.filter(x=>x!==id):[...p.plate,id];persist();};
 const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>=0?Math.round(v*10)/10:0;};
