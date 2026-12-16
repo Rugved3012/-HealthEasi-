@@ -114,6 +114,8 @@ h3{margin:0}
 .add.in{background:var(--lime);color:#0c0e0f}
 .cmp.in{background:var(--sky);border-color:var(--sky);color:#0c0e0f}
 .empty{padding:32px 16px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:16px}
+.empty p{margin:0}.empty p+p{margin-top:6px}
+.lnk{border:0;background:none;padding:0;color:var(--lime);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .note{font-size:13px;color:var(--mut);margin:20px 0 0;max-width:80ch}
 .ring{display:block;flex:none}
 .ring text{font-family:"Barlow Condensed",sans-serif}
@@ -762,7 +764,17 @@ function list(){
   <h2>${q?`Results for “${esc(st.q.trim())}”`:"Healthy picks at "+esc(o==="all"?"all outlets":OM[o][1])}</h2>
   <div class="tabs">${tabs.map(t=>`<button class="tab" data-c="${t[0]}" aria-pressed="${st.c===t[0]}">${esc(t[1])}</button>`).join("")}</div>
   <div class="leg"><span><i class="pP"></i>Protein</span><span><i class="pC"></i>Carbs</span><span><i class="pF"></i>Fat</span><span>bar = share of calories</span></div>
-  <div class="grid">${L.length?L.map(card).join(""):`<div class="empty">Nothing here for this filter. Try another tab or switch the food type to All.</div>`}</div>`;
+  <div class="grid">${L.length?L.map(card).join(""):none(q,o)}</div>`;
+}
+/* empty state: name the filters that are really hiding dishes, not a generic hint */
+function none(q,o){
+  const at=o==="all"?"":" at "+esc(OM[o][1]),h=[];
+  if(q&&o!=="all")h.push(`<button class="lnk" id="allq">search all outlets</button>`);
+  if(st.c!=="all")h.push("pick the Everything tab");
+  if(P().d!=="all")h.push("switch the food type to All");
+  if(q)h.push(`<button class="lnk" id="clrq">clear the search</button>`);
+  const lead=q?`No dishes${at} match “${esc(st.q.trim())}”.${h.length===1?" Check the spelling.":""}`:`Nothing${at} for this filter.`;
+  return `<div class="empty"><p>${lead}</p>${h.length?`<p>You can ${h.length>1?h.slice(0,-1).join(", ")+" or "+h[h.length-1]:h[0]}.</p>`:""}</div>`;
 }
 function dayInfo(s){
   const E=P().log.filter(x=>x.date===s);
@@ -889,6 +901,8 @@ $("nPro").addEventListener("click",proDlg);
 $("view").addEventListener("click",e=>{
   const t=e.target.closest(".tile");if(t&&!t.disabled){go(t.dataset.o);return;}
   if(e.target.closest("#back")){st.q="";$("q").value="";go(null);return;}
+  if(e.target.closest("#clrq")){st.q="";$("q").value="";view();$("q").focus();return;}
+  if(e.target.closest("#allq")){go("all");return;}
   const tb=e.target.closest(".tab");if(tb){st.c=tb.dataset.c;view();return;}
   const a=e.target.closest(".add");if(a){togglePlate(a.dataset.a);view();return;}
   const c=e.target.closest(".cmp");if(c){const id=c.dataset.cm;st.cmp=st.cmp.includes(id)?st.cmp.filter(x=>x!==id):[...st.cmp,id].slice(-2);view();if(st.cmp.length===2)compare();return;}
